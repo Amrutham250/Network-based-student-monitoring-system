@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Time Table</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;margin: 0;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header-buttons button {
+            padding: 8px 16px;
+            background: white;
+            color: #1e3a8a;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .header-buttons button:hover {
+            background: #ffffff;}
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        .selection-card,
+        .timetable-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .selection-card h2,
+        .timetable-card h2 {
+            margin: 0 0 16px;
+            font-size: 22px;
+            color: #111827;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 16px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        label {
+            font-weight: 700;
+            color: #ffffff;
+        }
+        select {
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #ffffff;
+            color: #333333;
+        }
+        .timetable-preview {
+            overflow-x: auto;
+        }
+        .timetable-grid {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        .timetable-grid th,
+        .timetable-grid td {
+            border: 1px solid #e2e8f0;
+            padding: 14px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .timetable-grid th {
+            background: #ffffff;color: #1e40af;
+            font-weight: 700;
+        }
+        .slot-cell {
+            min-height: 88px;
+            line-height: 1.5;
+        }
+        .break-cell {
+            min-height: 88px;
+            line-height: 1.5;
+            font-weight: 700;
+            text-align: center;
+            color: #1e40af;
+            background: #ffffff;}
+        .break-cell.lunch {
+            background: #ffffff;color: #92400e;
+        }
+        .slot-label {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 700;
+        }
+        .subject-name {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .teacher-name {
+            font-size: 13px;
+            color: #ffffff;
+        }
+        .status-banner {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #ffffff;color: #1e40af;
+            font-weight: 700;
+        }
+        .info-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .info-row div {
+            min-width: 180px;
+            background: #ffffff;padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        @media (max-width: 980px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .timetable-grid {
+                min-width: 700px;
+            }
+        }
+        @media (max-width: 680px) {
+            .timetable-grid {
+                min-width: 100%;
+            }
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Time Table</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='/student.html'">Back to Student</button>
+            <button onclick="window.location.href='/login.html'">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="selection-card">
+            <h2>Your Year</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="yearSelect">Year</label>
+                    <select id="yearSelect">
+                        <option value="">-- Student year will appear here --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="semSelect">Semester</label>
+                    <select id="semSelect" disabled>
+                        <option value="">-- Select Semester --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="timetable-card" id="timetableCard" style="display:none;">
+            <h2>Time Table</h2>
+            <div class="info-row">
+                <div>Course: <span id="courseLabel">MCA</span></div>
+                <div>Year: <span id="yearLabel"></span></div>
+                <div>Semester: <span id="semLabel"></span></div>
+            </div>
+            <div class="timetable-preview">
+                <table class="timetable-grid" id="timetableGrid"></table>
+            </div>
+            <div class="status-banner" id="statusBanner"></div>
+        </div>
+    </div>
+    <script>
+        const courseData = {
+            BCA: {
+                '1st Year': {
+                    '1st Sem': ['Programming in C', 'Mathematics I', 'Digital Electronics', 'Communication Skills', 'Computer Fundamentals', 'Environmental Science'],
+                    '2nd Sem': ['Data Structures', 'Mathematics II', 'Object Oriented Programming', 'Database Management System', 'Web Technologies', 'Discrete Mathematics']
+                },
+                '2nd Year': {
+                    '3rd Sem': ['Java Programming', 'Computer Networks', 'Operating Systems', 'Software Engineering', 'Python Programming', 'Data Structures Lab'],
+                    '4th Sem': ['Mobile Application Development', 'Cloud Computing', 'Artificial Intelligence', 'Machine Learning', 'Cybersecurity', 'Web Development']
+                },
+                '3rd Year': {
+                    '5th Sem': ['Advanced Java', 'Big Data Analytics', 'Internet of Things', 'Blockchain Technology', 'Project Management', 'Software Testing'],
+                    '6th Sem': ['Full Stack Development', 'DevOps', 'Data Science', 'E-commerce', 'Capstone Project', 'Internship']
+                }
+            },
+            MCA: {
+                '1st Year': {
+                    '1st Sem': ['Programming in C', 'Mathematics I', 'Digital Electronics', 'Communication Skills', 'Computer Fundamentals', 'Environmental Science'],
+                    '2nd Sem': ['Data Structures', 'Mathematics II', 'Object Oriented Programming', 'Database Management System', 'Web Technologies', 'Discrete Mathematics']
+                },
+                '2nd Year': {
+                    '3rd Sem': ['Java Programming', 'Computer Networks', 'Operating Systems', 'Software Engineering', 'Python Programming', 'Data Structures Lab'],
+                    '4th Sem': ['Mobile Application Development', 'Cloud Computing', 'Artificial Intelligence', 'Machine Learning', 'Cybersecurity', 'Web Development']
+                }
+            }
+        };
+
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+        const slots = [
+            { label: '9:00 - 10:00', type: 'class' },
+            { label: '10:15 - 11:15', type: 'class' },
+            { label: '11:30 - 12:30', type: 'class' },
+            { label: '12:30 - 1:30', type: 'break', title: 'Lunch Break' },
+            { label: '1:30 - 2:30', type: 'class' },
+            { label: '2:45 - 3:45', type: 'class' },
+            { label: '4:00 - 5:00', type: 'class' }
+        ];
+
+        const yearSelect = document.getElementById('yearSelect');
+        const semSelect = document.getElementById('semSelect');
+        const timetableCard = document.getElementById('timetableCard');
+        const courseLabel = document.getElementById('courseLabel');
+        const yearLabel = document.getElementById('yearLabel');
+        const semLabel = document.getElementById('semLabel');
+        const timetableGrid = document.getElementById('timetableGrid');
+        const statusBanner = document.getElementById('statusBanner');
+        let currentCourse = 'MCA';
+
+        function normalizeYear(value) {
+            if (!value) {
+                return null;
+            }
+            const normalized = value.toString().trim().toLowerCase();
+            if (normalized === '1' || normalized.includes('1st') || normalized.includes('first') || normalized.includes('year 1')) {
+                return '1st Year';
+            }
+            if (normalized === '2' || normalized.includes('2nd') || normalized.includes('second') || normalized.includes('year 2')) {
+                return '2nd Year';
+            }
+            if (normalized === '3' || normalized.includes('3rd') || normalized.includes('third') || normalized.includes('year 3')) {
+                return '3rd Year';
+            }
+            return value;
+        }
+
+        function normalizeCourse(value) {
+            if (!value) {
+                return null;
+            }
+            const normalized = value.toString().trim().toUpperCase();
+            if (normalized.includes('BCA')) return 'BCA';
+            if (normalized.includes('MCA')) return 'MCA';
+            return value.toUpperCase();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const storedStudent = localStorage.getItem('loggedInStudent');
+            const student = storedStudent ? JSON.parse(storedStudent) : null;
+
+            if (!student || !student.course || !student.year) {
+                semSelect.disabled = true;
+                yearSelect.disabled = true;
+                statusBanner.textContent = 'Please login as a student to view your course timetable.';
+                return;
+            }
+
+            const course = normalizeCourse(student.course);
+            const year = normalizeYear(student.year);
+            if (!courseData[course] || !courseData[course][year]) {
+                semSelect.disabled = true;
+                yearSelect.disabled = true;
+                statusBanner.textContent = `No timetable available for ${course} ${year}.`;
+                return;
+            }
+
+            currentCourse = course;
+            yearSelect.innerHTML = `<option value="${year}">${course} ${year}</option>`;
+            yearSelect.value = year;
+            yearSelect.disabled = true;
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            Object.keys(courseData[course][year]).forEach(sem => {
+                const option = document.createElement('option');
+                option.value = sem;
+                option.textContent = sem;
+                semSelect.appendChild(option);
+            });
+            semSelect.disabled = false;
+            statusBanner.textContent = '';
+
+            if (semSelect.options.length > 1) {
+                semSelect.selectedIndex = 1;
+                semSelect.dispatchEvent(new Event('change'));
+            }
+        });
+
+        yearSelect.addEventListener('change', () => {
+            const year = yearSelect.value;
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            timetableCard.style.display = 'none';
+            statusBanner.textContent = '';
+
+            if (!year) {
+                semSelect.disabled = true;
+                return;
+            }
+
+            semSelect.disabled = false;
+            Object.keys(courseData[currentCourse][year]).forEach(sem => {
+                const option = document.createElement('option');
+                option.value = sem;
+                option.textContent = sem;
+                semSelect.appendChild(option);
+            });
+        });
+
+        semSelect.addEventListener('change', async () => {
+            const year = yearSelect.value;
+            const sem = semSelect.value;
+
+            if (!currentCourse || !year || !sem) {
+                timetableCard.style.display = 'none';
+                return;
+            }
+
+            courseLabel.textContent = currentCourse;
+            yearLabel.textContent = year;
+            semLabel.textContent = sem;
+            await loadAndRenderTimetable(currentCourse, year, sem);
+            timetableCard.style.display = 'block';
+        });
+
+        async function fetchTimetable(course, year, sem) {
+            try {
+                const response = await fetch(`/api/timetable?course=${encodeURIComponent(course)}&year=${encodeURIComponent(year)}&semester=${encodeURIComponent(sem)}`);
+                if (!response.ok) {
+                    return null;
+                }
+                const data = await response.json();
+                return data.timetable || null;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        async function loadAndRenderTimetable(course, year, sem) {
+            const timetable = await fetchTimetable(course, year, sem);
+            const useFallback = !timetable;
+            if (useFallback) {
+                statusBanner.textContent = 'Unable to load timetable from the database. Showing fallback schedule.';
+            } else {
+                statusBanner.textContent = '';
+            }
+            renderTimetable(course, year, sem, timetable, useFallback);
+        }
+
+        function renderTimetable(course, year, sem, timetable, useFallback) {
+            timetableGrid.innerHTML = '';
+            const headerRow = document.createElement('tr');
+            headerRow.innerHTML = '<th>Day / Time</th>' + slots.map(slot => `<th>${slot.label}</th>`).join('');
+            timetableGrid.appendChild(headerRow);
+
+            const fallbackSubjects = courseData[course]?.[year]?.[sem] || [];
+
+            days.forEach(day => {
+                let classIndex = 0;
+                const row = document.createElement('tr');
+                row.innerHTML = `<th>${day}</th>` + slots.map(slot => {
+                    if (slot.type === 'break') {
+                        const breakClass = slot.title === 'Lunch Break' ? 'break-cell lunch' : 'break-cell';
+                        return `<td class="${breakClass}"><span class="subject-name">${slot.title}</span></td>`;
+                    }
+                    const dayClasses = timetable?.[day] || [];
+                    const entry = dayClasses[classIndex];
+                    const subject = entry?.subject || fallbackSubjects[classIndex] || 'Revision / Lab';
+                    const teacher = entry?.teacher || 'Prof. Assigned faculty';
+                    classIndex += 1;
+                    return `<td class="slot-cell"><span class="subject-name">${subject}</span><span class="teacher-name">${teacher}</span></td>`;
+                }).join('');
+                timetableGrid.appendChild(row);
+            });
+
+            const saturdayRow = document.createElement('tr');
+            saturdayRow.innerHTML = `<th>Saturday</th><td class="slot-cell" colspan="7"><span class="subject-name">Project / Self Study — 9:00 to 12:00</span><span class="teacher-name">Coordinator / Mentor</span></td>`;
+            timetableGrid.appendChild(saturdayRow);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,518 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fee Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #1f2937;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: -1;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header-buttons button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }
+        .header-buttons button:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+        .container {
+            max-width: 1180px;
+            margin: 24px auto 40px;
+            padding: 26px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            box-shadow: 0 28px 80px rgba(15, 23, 42, 0.14);
+        }
+        .section-title {
+            margin: 0 0 22px;
+            font-size: 28px;
+            color: #0f172a;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .summary-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 22px 20px;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+        }
+        .summary-card h2 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .summary-card p {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .controls button,
+        .controls .filter-button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            font-weight: 700;
+        }
+        .controls button,
+        .controls .filter-button {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: #ffffff;
+        }
+        .controls .secondary-button {
+            background: #f8fafc;
+            color: #1e3a8a;
+            border: 1px solid #cbd5e1;
+        }
+        .controls .filter-button.active,
+        .controls button:hover,
+        .controls .secondary-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+        }
+        .table-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+        }
+        .table-card h2 {
+            margin: 0 0 16px;
+            font-size: 22px;
+            color: #0f172a;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1024px;
+        }
+        thead {
+            background: #f8fafc;
+        }
+        thead th {
+            padding: 16px 14px;
+            color: #334155;
+            font-weight: 700;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+        tbody td {
+            padding: 16px 14px;
+            color: #475569;
+            vertical-align: top;
+            border-right: 1px solid #f1f5f9;
+        }
+        tbody td:last-child {
+            border-right: none;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge.bca {
+            background: #2563eb;
+        }
+        .badge.mca {
+            background: #dc2626;
+        }
+        .btn-paid {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            background: #10b981;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            min-width: 100px;
+        }
+        .btn-paid:hover {
+            background: #059669;
+        }
+        .no-data {
+            display: none;
+            margin-top: 16px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            color: #64748b;
+            text-align: center;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            margin-top: 8px;
+        }
+        .status-paid {
+            background: #10b981;
+        }
+        .status-due {
+            background: #f97316;
+        }
+        input[type="number"], select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        @media (max-width: 1040px) {
+            .summary-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 760px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            .table-card {
+                padding: 18px;
+            }
+            table {
+                min-width: 100%;
+            }
+            tbody td {
+                padding: 14px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Fee Management</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='admin.html'">Back to Admin</button>
+            <button onclick="window.location.href='login.html'">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Fee Ledger</h2>
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h2>Total Students</h2>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="summary-card">
+                <h2>Total Collected</h2>
+                <p id="totalCollected">₹0</p>
+            </div>
+            <div class="summary-card">
+                <h2>Total Balance</h2>
+                <p id="totalBalance">₹0</p>
+            </div>
+        </div>
+        <div class="controls">
+            <button type="button" class="filter-button active" onclick="showAll()">All Students</button>
+            <button type="button" class="filter-button" onclick="showCourse('BCA')">BCA</button>
+            <button type="button" class="filter-button" onclick="showCourse('MCA')">MCA</button>
+            <button type="button" class="secondary-button" onclick="clearSelections()">Clear Selection</button>
+        </div>
+        <div class="table-card">
+            <h2>Student Fee Overview</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Total Fee</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Amount</th>
+                            <th>Payment Mode</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr><td colspan="9" style="padding: 18px; color: #64748b; text-align: center;">Loading students...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="noDataMsg" class="no-data">No students available to display.</div>
+        </div>
+    </div>
+    <script>
+        const API_BASE = window.location.origin && window.location.origin !== 'null' ? window.location.origin : 'http://127.0.0.1:8000';
+        const feeTotals = {
+            BCA: 48000,
+            MCA: 60000
+        };
+        let students = [];
+        let currentCourseFilter = null;
+
+        function getPayments() {
+            return JSON.parse(localStorage.getItem('feePayments') || '{}');
+        }
+
+        function savePayments(payments) {
+            localStorage.setItem('feePayments', JSON.stringify(payments));
+        }
+
+        function getPaymentHistory() {
+            return JSON.parse(localStorage.getItem('feePaymentHistory') || '{}');
+        }
+
+        function savePaymentHistory(history) {
+            localStorage.setItem('feePaymentHistory', JSON.stringify(history));
+        }
+
+        function formatMoney(value) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        function setActiveFilter(course) {
+            document.querySelectorAll('.filter-button').forEach(button => {
+                button.classList.toggle('active', button.textContent.trim() === (course ? course : 'All Students'));
+            });
+        }
+
+        async function loadStudents() {
+            try {
+                const response = await fetch(`${API_BASE}/api/students`);
+                if (!response.ok) throw new Error('Failed to load student data');
+                students = await response.json();
+            } catch (error) {
+                console.error(error);
+                students = [];
+            }
+            renderTable();
+        }
+
+        function showCourse(course) {
+            currentCourseFilter = course;
+            setActiveFilter(course);
+            renderTable();
+        }
+
+        function showAll() {
+            currentCourseFilter = null;
+            setActiveFilter(null);
+            renderTable();
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('studentTableBody');
+            const totalStudents = document.getElementById('totalStudents');
+            const totalCollected = document.getElementById('totalCollected');
+            const totalBalance = document.getElementById('totalBalance');
+            const noDataMsg = document.getElementById('noDataMsg');
+            const payments = getPayments();
+            const history = getPaymentHistory();
+            let filteredStudents = [...students];
+
+            if (currentCourseFilter) {
+                filteredStudents = filteredStudents.filter(student => student.course === currentCourseFilter);
+            }
+
+            tableBody.innerHTML = '';
+            if (!filteredStudents.length) {
+                noDataMsg.style.display = 'block';
+                totalStudents.textContent = '0';
+                totalCollected.textContent = formatMoney(0);
+                totalBalance.textContent = formatMoney(0);
+                tableBody.innerHTML = '<tr><td colspan="9" style="padding: 18px; text-align:center; color: #64748b;">No students available for the selected filter.</td></tr>';
+                return;
+            }
+            noDataMsg.style.display = 'none';
+
+            let collected = 0;
+            let balanceTotal = 0;
+
+            filteredStudents.forEach(student => {
+                const course = student.course || 'Unknown';
+                const totalFee = feeTotals[course] || 0;
+                const paid = payments[student.student_id] || 0;
+                const balance = Math.max(totalFee - paid, 0);
+                const status = balance === 0 ? 'paid' : 'due';
+                collected += paid;
+                balanceTotal += balance;
+
+                const courseBadgeClass = course.toLowerCase();
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td data-label="Select"><input type="checkbox" class="student-select" data-course="${course}"></td>
+                    <td data-label="Name">${student.name || 'N/A'}</td>
+                    <td data-label="Course"><span class="badge ${courseBadgeClass}">${course}</span></td>
+                    <td data-label="Total Fee">${formatMoney(totalFee)}</td>
+                    <td data-label="Paid">${formatMoney(paid)}</td>
+                    <td data-label="Balance">
+                        ${formatMoney(balance)}<br />
+                        <span class="status-pill ${status === 'paid' ? 'status-paid' : 'status-due'}">${status === 'paid' ? 'Paid' : 'Due'}</span>
+                    </td>
+                    <td data-label="Amount"><input type="number" min="1" placeholder="Enter amount" id="amount-${student.student_id}"></td>
+                    <td data-label="Payment Mode">
+                        <select id="mode-${student.student_id}">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="online">Online</option>
+                        </select>
+                    </td>
+                    <td data-label="Action"><button class="btn-paid" onclick="makePayment('${student.student_id}')">Paid</button></td>
+                `;
+                tableBody.appendChild(row);
+
+                if (history[student.student_id] && history[student.student_id].length) {
+                    const detailsRow = document.createElement('tr');
+                    const detailsCell = document.createElement('td');
+                    detailsCell.colSpan = 9;
+                    const recent = history[student.student_id].slice(-1)[0];
+                    detailsCell.innerHTML = `<small style="color:#475569;">Last payment: ${formatMoney(recent.amount)} via ${recent.mode} on ${recent.timestamp}</small>`;
+                    detailsRow.appendChild(detailsCell);
+                    tableBody.appendChild(detailsRow);
+                }
+            });
+
+            totalStudents.textContent = filteredStudents.length;
+            totalCollected.textContent = formatMoney(collected);
+            totalBalance.textContent = formatMoney(balanceTotal);
+        }
+
+        function selectCourseRows(course) {
+            const rows = document.querySelectorAll(`.student-select[data-course="${course}"]`);
+            rows.forEach(checkbox => checkbox.checked = true);
+        }
+
+        function clearSelections() {
+            document.querySelectorAll('.student-select').forEach(checkbox => checkbox.checked = false);
+        }
+
+        function makePayment(studentId) {
+            const amountInput = document.getElementById(`amount-${studentId}`);
+            const modeInput = document.getElementById(`mode-${studentId}`);
+            const amount = Number(amountInput.value);
+            const mode = modeInput.value;
+            const payments = getPayments();
+
+            if (!amount || amount <= 0) {
+                alert('Enter a valid payment amount.');
+                return;
+            }
+
+            const student = students.find(item => item.student_id === studentId);
+            if (!student) {
+                alert('Student not found.');
+                return;
+            }
+
+            const totalFee = feeTotals[student.course] || 0;
+            const paidBefore = payments[studentId] || 0;
+            const newPaid = paidBefore + amount;
+            const balance = totalFee - newPaid;
+
+            if (balance < 0) {
+                const confirmOverpay = confirm('The paid amount exceeds the total fee. Do you want to record the payment anyway?');
+                if (!confirmOverpay) return;
+            }
+
+            payments[studentId] = newPaid;
+            savePayments(payments);
+
+            const paymentHistory = getPaymentHistory();
+            paymentHistory[studentId] = paymentHistory[studentId] || [];
+            paymentHistory[studentId].push({
+                amount,
+                mode,
+                timestamp: new Date().toLocaleString()
+            });
+            savePaymentHistory(paymentHistory);
+
+            amountInput.value = '';
+            renderTable();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadStudents);
+    </script>
+</body>
+</html>

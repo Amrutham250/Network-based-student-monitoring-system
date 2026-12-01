@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assignments</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;margin: 0;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header button {
+            border: none;
+            background: white;
+            color: #1e3a8a;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .header button:hover {
+            background: #ffffff;}
+        .container {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        .info-box {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .info-box h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #111827;
+        }
+        .info-box p {
+            margin: 8px 0;
+            color: #334155;
+        }
+        .assignments-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        }
+        .reply-button {
+            border: none;
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .reply-button:hover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+        }
+        .reply-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            color: #111827;
+        }
+        .reply-card h2,
+        .reply-card label,
+        .reply-card .preview,
+        .reply-card .message,
+        .reply-card p {
+            color: #111827;
+        }
+        .reply-card textarea,
+        .reply-card input[type="file"] {
+            color: #111827;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+        .reply-card .message {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #1e3a8a;
+        }
+        .message {
+            padding: 12px 16px;
+            background: #ffffff;border: 1px solid #fca5a5;
+            border-radius: 12px;
+            color: #ffc0c0;
+            display: none;
+        }
+        .assignments-table th,
+        .assignments-table td {
+            border: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            text-align: left;
+            vertical-align: top;
+            color: #111827;
+        }
+        .assignments-table th {
+            background: #f8fafc;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+        .assignments-table tbody tr:nth-child(even) {
+            background: #ffffff;}
+        .link-button {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .link-button:hover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+        }
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            color: #334155;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Assignments</h1>
+        <button onclick="window.location.href='/student.html'">Back</button>
+    </div>
+    <div class="container">
+        <div class="info-box">
+            <h2 id="studentHeading">Loading assignments...</h2>
+            <p id="studentCourse"></p>
+            <p id="studentMessage"></p>
+        </div>
+        <div class="reply-card" id="replyCard" style="display:none; margin-bottom: 24px;">
+            <h2>Reply to Assignment</h2>
+            <p id="replyAssignmentTitle" style="font-weight:700; margin-bottom: 12px;"></p>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;">
+                <label for="replyComment" style="font-weight:700; color:#334155;">Message (optional)</label>
+                <textarea id="replyComment" placeholder="Add a note or comment for the teacher..." style="width:100%; min-height:100px; padding:12px; border:1px solid #cbd5e1; border-radius:12px; resize:vertical;"></textarea>
+                <label for="replyFileInput" style="font-weight:700; color:#334155;">Upload File</label>
+                <input type="file" id="replyFileInput" accept=".pdf,.doc,.docx,image/*" style="padding:8px;" />
+                <div class="preview" id="replyFilePreview" style="color:#475569;">No file selected.</div>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button id="replyUploadBtn" type="button" style="background:#ffc0c0; color:white; border:none; padding:12px 18px; border-radius:12px; cursor:pointer;">Upload Reply</button>
+                <button id="replyCancelBtn" type="button" style="background:#6b7280; color:white; border:none; padding:12px 18px; border-radius:12px; cursor:pointer;">Cancel</button>
+            </div>
+            <div class="message" id="replyMessage" style="display:none; margin-top:12px;"></div>
+        </div>
+        <table class="assignments-table" id="assignmentsTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Deadline</th>
+                    <th>Teacher</th>
+                    <th>Assignment</th>
+                    <th>Last Submission</th>
+                    <th>Action</th>
+                    <th>Posted On</th>
+                </tr>
+            </thead>
+            <tbody id="assignmentsBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;"></div>
+    </div>
+    <script>
+        const storageKey = 'assignments';
+
+        function getAssignments() {
+            const stored = localStorage.getItem(storageKey);
+            if (!stored) {
+                return [];
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (error) {
+                console.error('Failed to parse assignments from localStorage:', error);
+                localStorage.removeItem(storageKey);
+                return [];
+            }
+        }
+
+        function normalizeCourse(value) {
+            if (!value) return null;
+            const text = value.toString().trim().toUpperCase();
+            if (text.includes('BCA')) return 'BCA';
+            if (text.includes('MCA')) return 'MCA';
+            return value.toUpperCase();
+        }
+
+        let selectedAssignmentId = null;
+
+        function renderStudentAssignments(course) {
+            const studentHeading = document.getElementById('studentHeading');
+            const studentCourse = document.getElementById('studentCourse');
+            const studentMessage = document.getElementById('studentMessage');
+            const assignmentsTable = document.getElementById('assignmentsTable');
+            const assignmentsBody = document.getElementById('assignmentsBody');
+            const emptyState = document.getElementById('emptyState');
+
+            const assignments = getAssignments().filter(item => normalizeCourse(item.course) === course);
+            if (!assignments.length) {
+                assignmentsTable.style.display = 'none';
+                emptyState.style.display = 'block';
+                emptyState.textContent = 'No assignments posted yet for your course.';
+                return;
+            }
+
+            assignmentsTable.style.display = 'table';
+            emptyState.style.display = 'none';
+            assignmentsBody.innerHTML = '';
+
+            assignments.forEach(item => {
+                const submissions = Array.isArray(item.submissions) ? item.submissions : [];
+                const lastSubmission = submissions.length ? submissions[submissions.length - 1] : null;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.title}</td>
+                    <td>${item.description ? item.description.replace(/\n/g, '<br>') : 'No details provided'}</td>
+                    <td>${item.deadline}</td>
+                    <td>${item.teacher}</td>
+                    <td></td>
+                    <td>${lastSubmission ? lastSubmission.submittedAt : 'Not submitted'}</td>
+                    <td><button class="reply-button" type="button" onclick="openReplyForm('${item.id}')">${lastSubmission ? 'Resubmit' : 'Submit'}</button></td>
+                    <td>${item.postedAt}</td>
+                `;
+
+                const attachmentCell = row.children[4];
+                if (item.attachmentDataUrl) {
+                    const link = document.createElement('a');
+                    link.href = item.attachmentDataUrl;
+                    link.download = item.attachmentName;
+                    link.textContent = 'Download';
+                    link.className = 'link-button';
+                    attachmentCell.appendChild(link);
+                } else {
+                    attachmentCell.textContent = 'None';
+                }
+
+                assignmentsBody.appendChild(row);
+            });
+        }
+
+        function getLoggedInStudent() {
+            const storedStudent = localStorage.getItem('loggedInStudent');
+            if (!storedStudent) {
+                return null;
+            }
+            try {
+                return JSON.parse(storedStudent);
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function openReplyForm(assignmentId) {
+            const assignment = getAssignments().find(item => item.id === assignmentId);
+            if (!assignment) {
+                return;
+            }
+            selectedAssignmentId = assignmentId;
+            const replyCard = document.getElementById('replyCard');
+            const titleEl = document.getElementById('replyAssignmentTitle');
+            const messageEl = document.getElementById('replyMessage');
+            const commentInput = document.getElementById('replyComment');
+            const fileInput = document.getElementById('replyFileInput');
+            const filePreview = document.getElementById('replyFilePreview');
+
+            titleEl.textContent = `Replying to: ${assignment.title}`;
+            messageEl.style.display = 'none';
+            commentInput.value = '';
+            fileInput.value = '';
+            filePreview.textContent = 'No file selected.';
+            replyCard.style.display = 'block';
+            replyCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeReplyForm() {
+            selectedAssignmentId = null;
+            const replyCard = document.getElementById('replyCard');
+            replyCard.style.display = 'none';
+        }
+
+        function updateReplyFilePreview() {
+            const fileInput = document.getElementById('replyFileInput');
+            const preview = document.getElementById('replyFilePreview');
+            const file = fileInput.files[0];
+            preview.textContent = file ? `Selected file: ${file.name}` : 'No file selected.';
+        }
+
+        function showReplyMessage(text) {
+            const messageEl = document.getElementById('replyMessage');
+            messageEl.textContent = text;
+            messageEl.style.display = 'block';
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 4000);
+        }
+
+        function submitReply() {
+            const assignmentId = selectedAssignmentId;
+            const comment = document.getElementById('replyComment').value.trim();
+            const fileInput = document.getElementById('replyFileInput');
+            const file = fileInput.files[0];
+            const student = getLoggedInStudent();
+
+            if (!assignmentId) {
+                showReplyMessage('Please choose an assignment first.');
+                return;
+            }
+            if (!file && !comment) {
+                showReplyMessage('Attach a file or enter a comment to submit a reply.');
+                return;
+            }
+            if (!student) {
+                showReplyMessage('Student login required to submit assignment replies.');
+                return;
+            }
+
+            const submission = {
+                id: Date.now().toString(),
+                studentId: student.student_id || student.id || '',
+                studentName: student.name || 'Student',
+                course: student.course || '',
+                submittedAt: new Date().toLocaleString(),
+                message: comment,
+                attachmentName: '',
+                attachmentType: '',
+                attachmentDataUrl: ''
+            };
+
+            function persistReply() {
+                const assignments = getAssignments();
+                const assignment = assignments.find(item => item.id === assignmentId);
+                if (!assignment) {
+                    showReplyMessage('Selected assignment is no longer available.');
+                    return;
+                }
+                assignment.submissions = Array.isArray(assignment.submissions) ? assignment.submissions : [];
+                assignment.submissions.push(submission);
+                localStorage.setItem(storageKey, JSON.stringify(assignments));
+                localStorage.setItem('assignmentsUpdate', new Date().toISOString());
+                showReplyMessage('Reply uploaded successfully.');
+                closeReplyForm();
+                renderStudentAssignments(normalizeCourse(student.course));
+            }
+
+            if (file) {
+                const allowedExtensions = ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg', 'gif'];
+                const fileName = file.name;
+                const ext = fileName.split('.').pop().toLowerCase();
+                if (!allowedExtensions.includes(ext)) {
+                    showReplyMessage('Invalid file type. Use PDF, Word, or image files.');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    submission.attachmentName = fileName;
+                    submission.attachmentType = file.type || ext;
+                    submission.attachmentDataUrl = reader.result;
+                    persistReply();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                persistReply();
+            }
+        }
+
+        function updateStudentAssignmentDisplay() {
+            const storedStudent = localStorage.getItem('loggedInStudent');
+            const student = storedStudent ? JSON.parse(storedStudent) : null;
+            const studentHeading = document.getElementById('studentHeading');
+            const studentCourse = document.getElementById('studentCourse');
+            const studentMessage = document.getElementById('studentMessage');
+            const assignmentsTable = document.getElementById('assignmentsTable');
+            const emptyState = document.getElementById('emptyState');
+
+            if (!student || !student.course) {
+                studentHeading.textContent = 'No student logged in';
+                studentCourse.textContent = '';
+                studentMessage.textContent = 'Please login as a student to see course-specific assignments.';
+                assignmentsTable.style.display = 'none';
+                emptyState.style.display = 'block';
+                emptyState.textContent = 'Student assignment access requires login.';
+                return;
+            }
+
+            const course = normalizeCourse(student.course);
+            studentHeading.textContent = `${student.name || student.student_id}`;
+            studentCourse.textContent = `Course: ${course}`;
+            studentMessage.textContent = `Assignments for ${course} students.`;
+
+            renderStudentAssignments(course);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateStudentAssignmentDisplay();
+            const replyFileInput = document.getElementById('replyFileInput');
+            const replyUploadBtn = document.getElementById('replyUploadBtn');
+            const replyCancelBtn = document.getElementById('replyCancelBtn');
+
+            if (replyFileInput) {
+                replyFileInput.addEventListener('change', updateReplyFilePreview);
+            }
+            if (replyUploadBtn) {
+                replyUploadBtn.addEventListener('click', submitReply);
+            }
+            if (replyCancelBtn) {
+                replyCancelBtn.addEventListener('click', closeReplyForm);
+            }
+
+            window.submitReply = submitReply;
+            window.openReplyForm = openReplyForm;
+        });
+
+        window.addEventListener('pageshow', () => {
+            updateStudentAssignmentDisplay();
+        });
+
+        window.addEventListener('storage', event => {
+            if (event.key === storageKey || event.key === 'assignmentsUpdate') {
+                updateStudentAssignmentDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

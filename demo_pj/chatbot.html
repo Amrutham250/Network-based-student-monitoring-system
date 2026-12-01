@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Room</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header button {
+            border: none;
+            background: white;
+            color: #ffc0c0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .header button:hover {
+            background: #ffffff;}
+        .container {
+            max-width: 980px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #111827;
+        }
+        .status-text {
+            margin: 10px 0 0;
+            color: #ffffff;
+        }
+        .chat-form {
+            display: grid;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        textarea {
+            background: #ffffff;
+            color: #333333;
+        }
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .button-row button {
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: 2px solid #ff8c1f;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(255, 108, 42, 0.24);
+            transition: all 0.2s ease;
+        }
+        .button-row button:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(255, 108, 42, 0.32);
+        }
+        .message {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #ffffff;color: #ffc0c0;
+            display: none;
+        }
+        .chat-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .chat-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            background: #ffffff;}
+        .chat-item .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        .chat-item strong {
+            color: #ffc0c0;
+        }
+        .chat-item p {
+            margin: 0;
+            white-space: pre-wrap;
+            color: #ffffff;
+        }
+        .reply-button {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: 2px solid #ff8c1f;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(255, 108, 42, 0.18);
+            transition: all 0.2s ease;
+        }
+        .reply-button:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(255, 108, 42, 0.24);
+        }
+        .reply-form {
+            margin-top: 14px;
+            display: grid;
+            gap: 10px;
+        }
+        .reply-form textarea {
+            min-height: 90px;
+        }
+        .nested {
+            margin-left: 20px;
+            border-left: 3px solid #cbd5e1;
+            padding-left: 18px;
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Chat Room</h1>
+        <button id="backBtn">Back</button>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Query Room</h2>
+            <p class="status-text" id="statusText"></p>
+            <div id="postArea" class="chat-form" style="display:none;">
+                <label for="chatInput">Write a question or reply</label>
+                <textarea id="chatInput" placeholder="Type your message here..."></textarea>
+                <div class="button-row">
+                    <button type="button" id="sendMessageBtn">Send</button>
+                </div>
+            </div>
+            <div class="message" id="chatMessage"></div>
+        </div>
+        <div class="card">
+            <h2>Conversation</h2>
+            <div id="chatList" class="chat-list"></div>
+        </div>
+    </div>
+    <script>
+        const storageKey = 'chatMessages';
+
+        function getRole() {
+            return localStorage.getItem('loggedInRole') || '';
+        }
+
+        function getUserName() {
+            const role = getRole();
+            if (role === 'teacher') {
+                const teacher = JSON.parse(localStorage.getItem('loggedInTeacher') || 'null');
+                return teacher && teacher.name ? teacher.name : 'Teacher';
+            }
+            if (role === 'student') {
+                const student = JSON.parse(localStorage.getItem('loggedInStudent') || 'null');
+                return student ? student.name || student.student_id || 'Student' : 'Student';
+            }
+            if (role === 'admin') {
+                return 'Admin';
+            }
+            return 'Guest';
+        }
+
+        function getMessages() {
+            const stored = localStorage.getItem(storageKey);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveMessages(messages) {
+            localStorage.setItem(storageKey, JSON.stringify(messages));
+        }
+
+        function renderMessages() {
+            const list = document.getElementById('chatList');
+            const messages = getMessages();
+            list.innerHTML = '';
+            if (messages.length === 0) {
+                list.innerHTML = '<p style="color:#475569;">No chat messages yet.</p>';
+                return;
+            }
+            messages.forEach(message => {
+                if (message.parentId) {
+                    return;
+                }
+                list.appendChild(renderMessageItem(message, 0));
+            });
+        }
+
+        function renderMessageItem(message, level) {
+            const card = document.createElement('div');
+            card.className = 'chat-item';
+            if (level > 0) {
+                card.classList.add('nested');
+            }
+
+            const meta = document.createElement('div');
+            meta.className = 'meta';
+            meta.innerHTML = `<strong>${message.author} (${message.role})</strong><span>${message.postedAt}</span>`;
+            card.appendChild(meta);
+
+            const text = document.createElement('p');
+            text.textContent = message.text;
+            card.appendChild(text);
+
+            const role = getRole();
+            if (role === 'teacher' || role === 'student') {
+                const replyBtn = document.createElement('button');
+                replyBtn.className = 'reply-button';
+                replyBtn.textContent = 'Reply';
+                replyBtn.onclick = () => toggleReplyForm(message.id, card);
+                card.appendChild(replyBtn);
+            }
+
+            const replies = getMessages().filter(item => item.parentId === message.id);
+            replies.forEach(reply => {
+                card.appendChild(renderMessageItem(reply, level + 1));
+            });
+
+            return card;
+        }
+
+        function toggleReplyForm(parentId, container) {
+            let form = container.querySelector('.reply-form');
+            if (form) {
+                form.remove();
+                return;
+            }
+            form = document.createElement('div');
+            form.className = 'reply-form';
+            form.innerHTML = `
+                <textarea placeholder="Type your reply..."></textarea>
+                <div class="button-row">
+                    <button type="button">Submit Reply</button>
+                </div>
+            `;
+            const textarea = form.querySelector('textarea');
+            const button = form.querySelector('button');
+            button.onclick = () => submitReply(parentId, textarea.value.trim(), form);
+            container.appendChild(form);
+            textarea.focus();
+        }
+
+        function submitReply(parentId, text, form) {
+            if (!text) {
+                showMessage('Please enter a reply.');
+                return;
+            }
+            const messages = getMessages();
+            messages.push({
+                id: Date.now().toString(),
+                parentId,
+                author: getUserName(),
+                role: getRole(),
+                text,
+                postedAt: new Date().toLocaleString()
+            });
+            saveMessages(messages);
+            localStorage.setItem('chatUpdate', new Date().toISOString());
+            form.remove();
+            renderMessages();
+            showMessage('Reply posted.');
+        }
+
+        function showMessage(text) {
+            const message = document.getElementById('chatMessage');
+            message.textContent = text;
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 4000);
+        }
+
+        function postMessage() {
+            const role = getRole();
+            if (role !== 'teacher' && role !== 'student') {
+                showMessage('Only students and teachers can post in the chat room.');
+                return;
+            }
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) {
+                showMessage('Please type a message before sending.');
+                return;
+            }
+            const messages = getMessages();
+            messages.push({
+                id: Date.now().toString(),
+                parentId: null,
+                author: getUserName(),
+                role,
+                text,
+                postedAt: new Date().toLocaleString()
+            });
+            saveMessages(messages);
+            localStorage.setItem('chatUpdate', new Date().toISOString());
+            input.value = '';
+            renderMessages();
+            showMessage('Message posted.');
+        }
+
+        function setRoleMode() {
+            const role = getRole();
+            const postArea = document.getElementById('postArea');
+            const statusText = document.getElementById('statusText');
+            const backBtn = document.getElementById('backBtn');
+            if (role === 'admin') {
+                postArea.style.display = 'none';
+                statusText.textContent = '';
+                backBtn.onclick = () => window.location.href = '/admin.html';
+            } else if (role === 'teacher') {
+                postArea.style.display = 'grid';
+                statusText.textContent = '';
+                backBtn.onclick = () => window.location.href = '/teacher.html';
+            } else if (role === 'student') {
+                postArea.style.display = 'grid';
+                statusText.textContent = '';
+                backBtn.onclick = () => window.location.href = '/student.html';
+            } else {
+                postArea.style.display = 'none';
+                statusText.textContent = 'Please login to use the chat room.';
+                backBtn.onclick = () => window.location.href = '/login.html';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setRoleMode();
+            renderMessages();
+            const sendButton = document.getElementById('sendMessageBtn');
+            if (sendButton) {
+                sendButton.addEventListener('click', postMessage);
+            }
+        });
+
+        window.addEventListener('pageshow', () => {
+            renderMessages();
+        });
+
+        window.addEventListener('storage', event => {
+            if (event.key === storageKey || event.key === 'chatUpdate') {
+                renderMessages();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #eef2ff;
+            background: linear-gradient(180deg, rgba(5, 14, 42, 0.78), rgba(8, 18, 54, 0.92)), url('bg.jpg') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 26, 0.3);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .register-container {
+            width: min(500px, calc(100% - 32px));
+            padding: 40px 34px;
+            border-radius: 32px;
+            background: rgba(8, 16, 36, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .register-container::before,
+        .register-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: 0.5;
+        }
+        .register-container::before {
+            width: 140px;
+            height: 140px;
+            top: -40px;
+            right: -20px;
+            background: rgba(59, 130, 246, 0.16);
+        }
+        .register-container::after {
+            width: 180px;
+            height: 180px;
+            bottom: -70px;
+            left: -50px;
+            background: rgba(96, 165, 250, 0.12);
+        }
+        .register-container h2 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            letter-spacing: 0.12em;
+            color: #f8fafc;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .role-panel {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0 24px;
+            z-index: 1;
+        }
+        .role-btn {
+            flex: 1 1 140px;
+            min-width: 140px;
+            padding: 14px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.08);
+            color: #dbeafe;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .role-btn.active,
+        .role-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(59, 130, 246, 0.48);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
+        }
+        .form-group {
+            display: none;
+        }
+        .form-group.active {
+            display: block;
+        }
+        .form-group h3 {
+            margin: 0 0 22px;
+            color: #c7d2fe;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .register-container input,
+        .register-container select,
+        .register-container button {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 14px 16px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.18s ease;
+        }
+        .register-container input,
+        .register-container select {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.07);
+        }
+        .register-container input::placeholder,
+        .register-container select::placeholder {
+            color: rgba(100, 116, 139, 0.85);
+        }
+        .register-container input:focus,
+        .register-container select:focus {
+            border-color: rgba(59, 130, 246, 0.35);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+        }
+        .register-container button {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            padding: 15px 18px;
+            box-shadow: 0 14px 26px rgba(59, 130, 246, 0.22);
+        }
+        .register-container button:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 18px 32px rgba(59, 130, 246, 0.24);
+        }
+        .links {
+            margin-top: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .links a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 520px) {
+            .register-container {
+                padding: 30px 18px;
+                width: calc(100% - 24px);
+            }
+            .role-panel {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .role-btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Register</h2>
+        <div class="role-panel">
+            <button type="button" class="role-btn active" data-role="student">Student</button>
+            <button type="button" class="role-btn" data-role="teacher">Teacher</button>
+        </div>
+        
+        <form id="studentRegisterForm" class="form-group active">
+            <h3 style="text-align: center; font-size: 16px;">Student Registration</h3>
+            <input type="text" id="student_name" name="name" placeholder="Name" required>
+            <input type="email" id="student_email" name="email" placeholder="Email" required>
+            <input type="text" id="student_id" name="id" placeholder="Student ID" required>
+            <input type="text" id="course" name="course" placeholder="Course" required>
+            <input type="text" id="year" name="year" placeholder="Year" required>
+            <input type="password" id="student_password" name="password" placeholder="Password" required>
+            <button type="submit">Register as Student</button>
+        </form>
+
+        <form id="teacherRegisterForm" class="form-group">
+            <h3 style="text-align: center; font-size: 16px;">Teacher Registration</h3>
+            <input type="text" id="teacher_name" name="name" placeholder="Name" required>
+            <input type="email" id="teacher_email" name="email" placeholder="Email" required>
+            <input type="text" id="teacher_id" name="id" placeholder="Teacher ID" required>
+            <input type="text" id="subject" name="subject" placeholder="Subject/Department" required>
+            <input type="password" id="teacher_password" name="password" placeholder="Password" required>
+            <button type="submit">Register as Teacher</button>
+        </form>
+
+        <div class="links">
+            <a href="login.html">Already have an account? Login here</a>
+        </div>
+    </div>
+    <script>
+        // Role selection
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.form-group').forEach(f => f.classList.remove('active'));
+                
+                this.classList.add('active');
+                const role = this.dataset.role;
+                if (role === 'student') {
+                    document.getElementById('studentRegisterForm').classList.add('active');
+                } else {
+                    document.getElementById('teacherRegisterForm').classList.add('active');
+                }
+            });
+        });
+
+        // Student Registration
+        document.getElementById('studentRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentData = {
+                role: 'student',
+                name: document.getElementById('student_name').value,
+                email: document.getElementById('student_email').value,
+                id: document.getElementById('student_id').value,
+                course: document.getElementById('course').value,
+                year: document.getElementById('year').value,
+                password: document.getElementById('student_password').value
+            };
+            
+            fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(studentData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    document.getElementById('studentRegisterForm').reset();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => alert('Error: ' + error));
+        });
+
+        // Teacher Registration
+        document.getElementById('teacherRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const teacherData = {
+                role: 'teacher',
+                name: document.getElementById('teacher_name').value,
+                email: document.getElementById('teacher_email').value,
+                id: document.getElementById('teacher_id').value,
+                subject: document.getElementById('subject').value,
+                password: document.getElementById('teacher_password').value
+            };
+            
+            fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(teacherData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    document.getElementById('teacherRegisterForm').reset();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => alert('Error: ' + error));
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

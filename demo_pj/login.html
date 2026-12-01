@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('loginbg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .login-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 165, 60, 0.35);
+            backdrop-filter: blur(18px);
+            padding: 36px 30px;
+            border-radius: 30px;
+            box-shadow: 0 28px 90px rgba(255, 140, 40, 0.18);
+            max-width: 430px;
+            width: 100%;
+            margin: 0 16px;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -26px;
+            right: -26px;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            filter: blur(16px);
+            z-index: 0;
+        }
+        .login-container::after {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: -24px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            filter: blur(16px);
+            z-index: 0;
+        }
+        input {
+            background: #ffffff;
+            color: #333333;
+            position: relative;
+            z-index: 1;
+        }
+        .subtitle {
+            margin: 8px auto 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            max-width: 320px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        .links {
+            text-align: center;
+            margin-top: 18px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        .links a {
+            color: #ffd97d;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .hidden {
+            display: none;
+        }
+        .register-panel {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.28);
+            position: relative;
+            z-index: 1;
+        }
+        .register-panel h2 {
+            margin-bottom: 12px;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+        .register-panel .subtitle {
+            margin-bottom: 18px;
+        }
+        .register-panel button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .register-panel button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(30, 136, 229, 0.24);
+            background: linear-gradient(135deg, #64b5f6, #42a5f5);
+        }
+        .login-header-label {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .login-title {
+            font-size: 3rem;
+            letter-spacing: 0.32em;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-weight: 900;
+        }
+        .login-subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.82);
+            margin: 0;
+        }
+        .role-panel {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .role-btn {
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 110px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .role-btn.active,
+        .role-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+        form {
+            display: grid;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        input,
+        button[type="submit"] {
+            width: 100%;
+            border-radius: 14px;
+            border: none;
+            outline: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        input {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1f2937;
+        }
+        input:focus {
+            box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.22);
+        }
+        button[type="submit"] {
+            padding: 15px 16px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
+            color: white;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #64b5f6, #42a5f5);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(30, 136, 229, 0.24);
+        }
+        .subtitle,
+        .links,
+        .register-panel h2,
+        .register-panel p,
+        .links a {
+            position: relative;
+            z-index: 1;
+        }
+        .links a {
+            color: #ffd97d;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .register-panel {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.28);
+            position: relative;
+            z-index: 1;
+        }
+        .register-panel h2 {
+            margin-bottom: 12px;
+            font-size: 1.6rem;
+            color: #ffffff;
+        }
+        .register-panel .subtitle {
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 520px) {
+            .login-container {
+                padding: 28px 18px;
+                border-radius: 24px;
+            }
+            .login-title {
+                font-size: 2.4rem;
+            }
+            .role-panel {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header-label">
+            <div class="login-title">BIMA</div>
+            <div class="login-subtitle">Banglore Intigreated Management Academy</div>
+        </div>
+        <div class="role-panel">
+            <button type="button" class="role-btn active" data-role="admin">Admin</button>
+            <button type="button" class="role-btn" data-role="teacher">Teacher</button>
+            <button type="button" class="role-btn" data-role="student">Student</button>
+        </div>
+        <form id="loginForm" action="admin.html" method="get">
+            <input type="hidden" name="role" id="role" value="admin">
+            <input type="text" name="username" id="username" placeholder="Username" value="admin" required>
+            <input type="password" name="password" id="password" placeholder="Password" value="admin@123" required>
+            <button type="submit">Login</button>
+        </form>
+        <div id="registerPanel" class="register-panel hidden">
+            <h2>New Registration</h2>
+            <p class="subtitle">Create your BIMA account to get started.</p>
+            <form id="registerForm">
+                <input type="text" id="reg_name" name="name" placeholder="Name" required>
+                <input type="email" id="reg_email" name="email" placeholder="Email" required>
+                <input type="password" id="reg_password" name="password" placeholder="Password" required>
+                <select id="reg_role" name="role" required>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+                <button type="submit">Register</button>
+            </form>
+            <div class="links">
+                <a href="login.html" id="backToLoginLink">Back to Login</a>
+            </div>
+        </div>
+        <div class="links" id="loginPageLinks">
+            <a href="forgotpassword.html">Forgot Password?</a>
+            <a href="register.html" id="newRegistrationLink">New Registration</a>
+        </div>
+    </div>
+    <script>
+        const teacherProfiles = {
+            'pooja': {
+                name: 'Prof. Pooja',
+                email: 'pooja@bimacollege.edu',
+                teacher_id: 'T001',
+                subject: 'Computer Science',
+                registered_date: '2023-01-15'
+            },
+            'mahesh': {
+                name: 'Prof. Mahesh',
+                email: 'mahesh@bimacollege.edu',
+                teacher_id: 'T002',
+                subject: 'Mathematics',
+                registered_date: '2023-02-20'
+            },
+            'jyothi': {
+                name: 'Prof. Jyothi',
+                email: 'jyothi@bimacollege.edu',
+                teacher_id: 'T003',
+                subject: 'Physics',
+                registered_date: '2023-03-10'
+            },
+            'mahabaleshwar': {
+                name: 'Prof. Mahabaleshwar',
+                email: 'mahabaleshwar@bimacollege.edu',
+                teacher_id: 'T004',
+                subject: 'Chemistry',
+                registered_date: '2023-04-05'
+            },
+            'heera': {
+                name: 'Prof. Heera',
+                email: 'heera@bimacollege.edu',
+                teacher_id: 'T005',
+                subject: 'Biology',
+                registered_date: '2023-05-12'
+            },
+            'gowda': {
+                name: 'Prof. Gowda',
+                email: 'gowda@bimacollege.edu',
+                teacher_id: 'T006',
+                subject: 'English',
+                registered_date: '2023-06-18'
+            },
+            'abdul kalam': {
+                name: 'Prof. Abdul Kalam',
+                email: 'abdul.kalam@bimacollege.edu',
+                teacher_id: 'T007',
+                subject: 'History',
+                registered_date: '2023-07-22'
+            }
+        };
+
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const role = this.dataset.role;
+                document.getElementById('role').value = role;
+                const form = document.getElementById('loginForm');
+                form.action = role === 'admin' ? 'admin.html' : role === 'teacher' ? 'teacher.html' : 'student.html';
+                const loginLinks = document.getElementById('loginPageLinks');
+                if (loginLinks) {
+                    loginLinks.style.display = (role === 'admin') ? 'none' : 'block';
+                }
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            const username = document.getElementById('username').value.toLowerCase().trim();
+            
+            localStorage.setItem('loggedInRole', role);
+            localStorage.removeItem('loggedInStudent');
+            localStorage.removeItem('loggedInTeacher');
+
+            if (role === 'teacher') {
+                // Get teacher profile data
+                const teacherData = teacherProfiles[username] || {
+                    name: 'Prof. ' + username,
+                    email: username + '@bimacollege.edu',
+                    teacher_id: 'T000',
+                    subject: 'General',
+                    registered_date: new Date().toISOString().split('T')[0]
+                };
+                localStorage.setItem('loggedInTeacher', JSON.stringify(teacherData));
+            } else if (role === 'student') {
+                try {
+                    const response = await fetch('/api/students');
+                    const students = await response.json();
+                    const studentMatch = students.find(student => {
+                        const id = (student.student_id || '').toLowerCase().trim();
+                        const email = (student.email || '').toLowerCase().trim();
+                        const name = (student.name || '').toLowerCase().trim();
+                        return id === username || email === username || name === username;
+                    });
+                    if (studentMatch) {
+                        localStorage.setItem('loggedInStudent', JSON.stringify(studentMatch));
+                    } else {
+                        localStorage.removeItem('loggedInStudent');
+                    }
+                } catch (error) {
+                    console.error('Error loading student login info:', error);
+                    localStorage.removeItem('loggedInStudent');
+                }
+            }
+            
+            // Redirect to the appropriate page
+            const action = this.getAttribute('action');
+            window.location.href = action;
+        });
+
+        function showRegisterPanel() {
+            document.getElementById('registerPanel').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('loginPageLinks').classList.add('hidden');
+        }
+
+        function showLoginPanel() {
+            document.getElementById('registerPanel').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('loginPageLinks').classList.remove('hidden');
+        }
+
+        document.getElementById('backToLoginLink').addEventListener('click', function(event) {
+            event.preventDefault();
+            showLoginPanel();
+            window.history.replaceState({}, document.title, 'login.html');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Registration submitted. Please proceed to login.');
+            showLoginPanel();
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('register') === 'true') {
+                showRegisterPanel();
+            }
+        });
+    </script>
+
+
+
+
+
+
+

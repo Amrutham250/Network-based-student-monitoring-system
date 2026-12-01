@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Course Management</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .header-buttons button {
+            padding: 8px 16px;
+            background: white;
+            color: #1e3a8a !important;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .header-buttons button:hover {
+            background: #ffffff;}
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #ffffff;
+            text-align: center;
+        }
+        .course-selection {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .selected-info {
+            margin-top: 20px;
+            padding: 10px;
+            background: #ffffff;border-radius: 4px;
+            display: none;
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>BIMA College - Admin Dashboard</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='admin.html'">Back to Admin</button>
+            <button onclick="window.location.href='login.html'">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Course Management</h2>
+        <div class="course-selection">
+            <div class="form-group">
+                <label for="courseSelect">Select Course:</label>
+                <select id="courseSelect">
+                    <option value="">-- Select Course --</option>
+                    <option value="BCA">BCA</option>
+                    <option value="MCA">MCA</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="yearSelect">Select Year:</label>
+                <select id="yearSelect" disabled>
+                    <option value="">-- Select Year --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="semSelect">Select Semester:</label>
+                <select id="semSelect" disabled>
+                    <option value="">-- Select Semester --</option>
+                </select>
+            </div>
+            <div class="selected-info" id="selectedInfo">
+                <strong>Selected:</strong> <span id="selectedText"></span>
+                <br>
+                <strong>Subjects:</strong>
+                <ul id="subjectList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            BCA: {
+                "1st Year": {
+                    "1st Sem": ["Programming in C", "Mathematics I", "Digital Electronics", "Communication Skills", "Computer Fundamentals", "Environmental Science"],
+                    "2nd Sem": ["Data Structures", "Mathematics II", "Object Oriented Programming", "Database Management System", "Web Technologies", "Discrete Mathematics"]
+                },
+                "2nd Year": {
+                    "3rd Sem": ["Java Programming", "Computer Networks", "Operating Systems", "Software Engineering", "Python Programming", "Data Structures Lab"],
+                    "4th Sem": ["Mobile Application Development", "Cloud Computing", "Artificial Intelligence", "Machine Learning", "Cybersecurity", "Web Development"]
+                },
+                "3rd Year": {
+                    "5th Sem": ["Advanced Java", "Big Data Analytics", "Internet of Things", "Blockchain Technology", "Project Management", "Software Testing"],
+                    "6th Sem": ["Full Stack Development", "DevOps", "Data Science", "E-commerce", "Capstone Project", "Internship"]
+                }
+            },
+            MCA: {
+                "1st Year": {
+                    "1st Sem": ["Programming in C", "Mathematics I", "Digital Electronics", "Communication Skills", "Computer Fundamentals", "Environmental Science"],
+                    "2nd Sem": ["Data Structures", "Mathematics II", "Object Oriented Programming", "Database Management System", "Web Technologies", "Discrete Mathematics"]
+                },
+                "2nd Year": {
+                    "3rd Sem": ["Java Programming", "Computer Networks", "Operating Systems", "Software Engineering", "Python Programming", "Data Structures Lab"],
+                    "4th Sem": ["Mobile Application Development", "Cloud Computing", "Artificial Intelligence", "Machine Learning", "Cybersecurity", "Web Development"]
+                }
+            }
+        };
+
+        const courseSelect = document.getElementById('courseSelect');
+        const yearSelect = document.getElementById('yearSelect');
+        const semSelect = document.getElementById('semSelect');
+        const selectedInfo = document.getElementById('selectedInfo');
+        const selectedText = document.getElementById('selectedText');
+        const subjectList = document.getElementById('subjectList');
+
+        courseSelect.addEventListener('change', function() {
+            const course = this.value;
+            yearSelect.innerHTML = '<option value="">-- Select Year --</option>';
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            selectedInfo.style.display = 'none';
+
+            if (course) {
+                yearSelect.disabled = false;
+                const years = Object.keys(courseData[course]);
+                years.forEach(year => {
+                    const option = document.createElement('option');
+                    option.value = year;
+                    option.textContent = year;
+                    yearSelect.appendChild(option);
+                });
+            } else {
+                yearSelect.disabled = true;
+                semSelect.disabled = true;
+            }
+        });
+
+        yearSelect.addEventListener('change', function() {
+            const course = courseSelect.value;
+            const year = this.value;
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            selectedInfo.style.display = 'none';
+
+            if (year) {
+                semSelect.disabled = false;
+                const semesters = Object.keys(courseData[course][year]);
+                semesters.forEach(sem => {
+                    const option = document.createElement('option');
+                    option.value = sem;
+                    option.textContent = sem;
+                    semSelect.appendChild(option);
+                });
+            } else {
+                semSelect.disabled = true;
+            }
+        });
+
+        semSelect.addEventListener('change', function() {
+            const course = courseSelect.value;
+            const year = yearSelect.value;
+            const sem = this.value;
+
+            if (sem) {
+                const subjects = courseData[course][year][sem];
+                selectedText.textContent = `${course} - ${year} - ${sem}`;
+                subjectList.innerHTML = subjects.map(s => `<li>${s}</li>`).join('');
+                selectedInfo.style.display = 'block';
+            } else {
+                selectedInfo.style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Subjects</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc3545; color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background: #ffffff;}
+        h1, h2 {
+            margin: 0 0 14px;
+            color: #ffffff;
+        }
+        .student-info {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .subject-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .subject-group {
+            width: 100%;
+            margin: 18px 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .subject-btn {
+            border: none;
+            background: #dc3545; color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-size: 15px;
+        }
+        .subject-btn:hover {
+            background: #ffffff;}
+        .subject-btn.active {
+            background: #ffffff;}
+        .unit-topics {
+            display: none;
+            background: #ffffff;border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #e5e7eb;
+        }
+        .unit-topics ul {
+            list-style-type: decimal;
+            margin: 0;
+            padding-left: 20px;
+        }
+        .unit-topics li {
+            margin: 10px 0;
+            color: #ffffff;
+        }
+        .message {
+            padding: 20px;
+            border-radius: 10px;
+            background: #ffffff;color: #721c24;
+            border: 1px solid #f5c2c7;
+        }
+        .message a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='/student.html'">Back</button>
+    <div class="container">
+        <h1>Subject Topics</h1>
+        <p class="student-info" id="studentInfo">Loading student details...</p>
+
+        <div id="subjectArea">
+            <h2 id="subjectHeading">Select your subject</h2>
+            <div class="subject-list" id="subjectList"></div>
+        </div>
+
+        <div class="unit-topics" id="unitTopics">
+            <h2 id="topicTitle">Unit topics will appear here</h2>
+            <ul id="topicList"></ul>
+        </div>
+    </div>
+
+    <script>
+        const courseUnits = {
+            BCA: {
+                "1st Year": {
+                    "English": [
+                        "Unit 1: Fundamentals of English Grammar",
+                        "Unit 2: Reading Comprehension",
+                        "Unit 3: Writing Skills",
+                        "Unit 4: Vocabulary Development",
+                        "Unit 5: Listening and Speaking",
+                        "Unit 6: Professional Communication"
+                    ],
+                    "Mathematics I": [
+                        "Unit 1: Algebra and Equations",
+                        "Unit 2: Sets and Relations",
+                        "Unit 3: Matrices and Determinants",
+                        "Unit 4: Differential Calculus",
+                        "Unit 5: Integral Calculus",
+                        "Unit 6: Probability Basics"
+                    ],
+                    "Computer Fundamentals": [
+                        "Unit 1: Introduction to Computers",
+                        "Unit 2: Hardware and Software",
+                        "Unit 3: Operating Systems",
+                        "Unit 4: Data Storage and File Systems",
+                        "Unit 5: Networking Basics",
+                        "Unit 6: Internet and Cybersecurity"
+                    ],
+                    "Environmental Studies": [
+                        "Unit 1: Ecosystems and Biodiversity",
+                        "Unit 2: Renewable Resources",
+                        "Unit 3: Pollution and Waste Management",
+                        "Unit 4: Climate Change",
+                        "Unit 5: Environmental Policies",
+                        "Unit 6: Sustainable Development"
+                    ],
+                    "Business Communication": [
+                        "Unit 1: Communication Process",
+                        "Unit 2: Business Writing",
+                        "Unit 3: Presentations",
+                        "Unit 4: Interpersonal Communication",
+                        "Unit 5: Report Writing",
+                        "Unit 6: Meetings and Negotiations"
+                    ]
+                },
+                "2nd Year": {
+                    "Data Structures": [
+                        "Unit 1: Abstract Data Types",
+                        "Unit 2: Linked Lists and Stacks",
+                        "Unit 3: Queues and Trees",
+                        "Unit 4: Graphs and Searching",
+                        "Unit 5: Sorting Algorithms",
+                        "Unit 6: Complexity Analysis"
+                    ],
+                    "Database Management System": [
+                        "Unit 1: Database Concepts",
+                        "Unit 2: ER Modelling",
+                        "Unit 3: SQL and Queries",
+                        "Unit 4: Normalization",
+                        "Unit 5: Transactions",
+                        "Unit 6: Database Security"
+                    ],
+                    "Object Oriented Programming": [
+                        "Unit 1: OOP Basics",
+                        "Unit 2: Classes and Objects",
+                        "Unit 3: Inheritance",
+                        "Unit 4: Polymorphism",
+                        "Unit 5: Exception Handling",
+                        "Unit 6: File I/O"
+                    ],
+                    "Web Technologies": [
+                        "Unit 1: HTML and CSS",
+                        "Unit 2: JavaScript Basics",
+                        "Unit 3: DOM Manipulation",
+                        "Unit 4: Client-Server Communication",
+                        "Unit 5: Responsive Design",
+                        "Unit 6: Web Deployment"
+                    ],
+                    "Computer Networks": [
+                        "Unit 1: Network Fundamentals",
+                        "Unit 2: OSI and TCP/IP Models",
+                        "Unit 3: Switching and Routing",
+                        "Unit 4: Network Devices",
+                        "Unit 5: Wireless Networks",
+                        "Unit 6: Network Security"
+                    ]
+                },
+                "3rd Year": {
+                    "Software Engineering": [
+                        "Unit 1: Software Development Life Cycle",
+                        "Unit 2: Requirement Analysis",
+                        "Unit 3: Design Principles",
+                        "Unit 4: Testing Strategies",
+                        "Unit 5: Quality Assurance",
+                        "Unit 6: Project Management"
+                    ],
+                    "Internet Programming": [
+                        "Unit 1: Web Application Architecture",
+                        "Unit 2: Server-Side Scripting",
+                        "Unit 3: Client-Side Scripting",
+                        "Unit 4: Databases for Web",
+                        "Unit 5: APIs and Services",
+                        "Unit 6: Web Security"
+                    ],
+                    "Operating Systems": [
+                        "Unit 1: OS Fundamentals",
+                        "Unit 2: Process Management",
+                        "Unit 3: Memory Management",
+                        "Unit 4: File Systems",
+                        "Unit 5: Concurrency",
+                        "Unit 6: OS Security"
+                    ],
+                    "Mobile App Development": [
+                        "Unit 1: Mobile Platforms",
+                        "Unit 2: App Design",
+                        "Unit 3: UI/UX Basics",
+                        "Unit 4: Mobile Databases",
+                        "Unit 5: App Deployment",
+                        "Unit 6: App Testing"
+                    ],
+                    "Multimedia Systems": [
+                        "Unit 1: Multimedia Fundamentals",
+                        "Unit 2: Audio and Video",
+                        "Unit 3: Graphics and Animation",
+                        "Unit 4: Multimedia Tools",
+                        "Unit 5: Multimedia Authoring",
+                        "Unit 6: Multimedia Project Development"
+                    ]
+                }
+            },
+            MCA: {
+                "1st Year": {
+                    "Programming in C": [
+                        "Unit 1: C Fundamentals and Data Types",
+                        "Unit 2: Control Structures and Functions",
+                        "Unit 3: Arrays, Pointers and Strings",
+                        "Unit 4: Structures, Unions and File I/O",
+                        "Unit 5: Dynamic Memory Allocation",
+                        "Unit 6: Preprocessor and Advanced C Concepts"
+                    ],
+                    "Mathematics I": [
+                        "Unit 1: Sets, Relations and Functions",
+                        "Unit 2: Matrices and Determinants",
+                        "Unit 3: Differential Calculus",
+                        "Unit 4: Integral Calculus",
+                        "Unit 5: Vector Algebra",
+                        "Unit 6: Probability and Statistics"
+                    ],
+                    "Digital Electronics": [
+                        "Unit 1: Number Systems and Logic Gates",
+                        "Unit 2: Combinational Logic Design",
+                        "Unit 3: Sequential Circuits",
+                        "Unit 4: Flip-Flops and Counters",
+                        "Unit 5: Analog Interfacing",
+                        "Unit 6: Digital IC Families"
+                    ],
+                    "Communication Skills": [
+                        "Unit 1: Fundamentals of Communication",
+                        "Unit 2: Listening and Reading Skills",
+                        "Unit 3: Speaking and Presentation Skills",
+                        "Unit 4: Writing and Grammar",
+                        "Unit 5: Interpersonal Communication",
+                        "Unit 6: Professional Communication"
+                    ],
+                    "Computer Fundamentals": [
+                        "Unit 1: Computer Architecture and Components",
+                        "Unit 2: Operating Systems Basics",
+                        "Unit 3: Software and Applications",
+                        "Unit 4: Data Storage and File Systems",
+                        "Unit 5: Networking Basics",
+                        "Unit 6: Internet and Cybersecurity Awareness"
+                    ],
+                    "Environmental Science": [
+                        "Unit 1: Ecosystems and Biodiversity",
+                        "Unit 2: Natural Resources and Conservation",
+                        "Unit 3: Pollution and Waste Management",
+                        "Unit 4: Climate Change and Sustainability",
+                        "Unit 5: Environmental Policies and Laws",
+                        "Unit 6: Human Health and Environment"
+                    ]
+                },
+                "2nd Year": {
+                    "Data Structures": [
+                        "Unit 1: Abstract Data Types and Arrays",
+                        "Unit 2: Linked Lists and Stacks",
+                        "Unit 3: Queues, Trees and Graphs",
+                        "Unit 4: Hash Tables and Searching",
+                        "Unit 5: Sorting Techniques",
+                        "Unit 6: Complexity and Algorithm Analysis"
+                    ],
+                    "Object Oriented Programming": [
+                        "Unit 1: OOP Fundamentals and Classes",
+                        "Unit 2: Inheritance and Polymorphism",
+                        "Unit 3: Encapsulation and Abstraction",
+                        "Unit 4: Interfaces and Exception Handling",
+                        "Unit 5: File I/O and Serialization",
+                        "Unit 6: Design Patterns Basics"
+                    ],
+                    "Database Management System": [
+                        "Unit 1: Database Concepts and ER Modelling",
+                        "Unit 2: Relational Model and SQL Queries",
+                        "Unit 3: Normalization and Indexing",
+                        "Unit 4: Transactions and Concurrency Control",
+                        "Unit 5: Database Security and Backup",
+                        "Unit 6: NoSQL and Modern Databases"
+                    ],
+                    "Web Technologies": [
+                        "Unit 1: HTML and CSS Fundamentals",
+                        "Unit 2: JavaScript and DOM Manipulation",
+                        "Unit 3: Client-Server Communication",
+                        "Unit 4: Responsive Web Design",
+                        "Unit 5: Introduction to Frameworks",
+                        "Unit 6: Web Deployment and Optimization"
+                    ],
+                    "Mathematics II": [
+                        "Unit 1: Matrices and Linear Algebra",
+                        "Unit 2: Probability Distributions",
+                        "Unit 3: Statistical Inference",
+                        "Unit 4: Numerical Methods",
+                        "Unit 5: Optimization Techniques",
+                        "Unit 6: Regression and Time Series"
+                    ],
+                    "Discrete Mathematics": [
+                        "Unit 1: Logic and Proof Techniques",
+                        "Unit 2: Set Theory and Relations",
+                        "Unit 3: Graph Theory and Trees",
+                        "Unit 4: Combinatorics and Counting",
+                        "Unit 5: Boolean Algebra and Automata",
+                        "Unit 6: Recurrence Relations and Algorithms"
+                    ]
+                }
+            }
+        };
+
+        const studentInfoElement = document.getElementById('studentInfo');
+        const subjectList = document.getElementById('subjectList');
+        const topicTitle = document.getElementById('topicTitle');
+        const topicList = document.getElementById('topicList');
+        const subjectHeading = document.getElementById('subjectHeading');
+
+        function initPage() {
+            const storedStudent = localStorage.getItem('loggedInStudent');
+            const student = storedStudent ? JSON.parse(storedStudent) : null;
+
+            if (!student || !student.course) {
+                showAllSubjects();
+                return;
+            }
+
+            const course = student.course.toUpperCase();
+            const year = normalizeYear(student.year);
+            showCourseSubjects(course, year, student);
+        }
+
+        function showCourseSubjects(course, year, student) {
+            studentInfoElement.textContent = `${student.name || student.student_id} — ${course} ${year}`;
+            subjectHeading.textContent = `${course} ${year} Subjects`;
+            subjectList.innerHTML = '';
+            document.getElementById('unitTopics').style.display = 'none';
+
+            if (!courseUnits[course]) {
+                showNoSubjects(course);
+                return;
+            }
+
+            const yearSubjects = courseUnits[course][year];
+            if (yearSubjects) {
+                renderSubjectButtons(yearSubjects);
+                return;
+            }
+
+            Object.keys(courseUnits[course]).forEach(courseYear => {
+                const groupTitle = document.createElement('div');
+                groupTitle.className = 'subject-group';
+                groupTitle.textContent = `${course} ${courseYear}`;
+                subjectList.appendChild(groupTitle);
+                renderSubjectButtons(courseUnits[course][courseYear]);
+            });
+        }
+
+        function renderSubjectButtons(subjects) {
+            Object.keys(subjects).forEach((subject, index) => {
+                const button = document.createElement('button');
+                button.className = 'subject-btn';
+                button.textContent = subject;
+                button.addEventListener('click', () => selectSubject(subject, button));
+                subjectList.appendChild(button);
+                if (index === 0) {
+                    selectSubject(subject, button);
+                }
+            });
+        }
+
+        function showAllSubjects() {
+            studentInfoElement.textContent = '';
+            subjectHeading.textContent = 'Available Subjects';
+            subjectList.innerHTML = '';
+            document.getElementById('unitTopics').style.display = 'none';
+
+            Object.keys(courseUnits).forEach(course => {
+                Object.keys(courseUnits[course]).forEach(year => {
+                    const groupTitle = document.createElement('div');
+                    groupTitle.className = 'subject-group';
+                    groupTitle.textContent = `${course} ${year}`;
+                    subjectList.appendChild(groupTitle);
+
+                    const yearSubjects = courseUnits[course][year] || {};
+                    Object.keys(yearSubjects).forEach(subject => {
+                        const button = document.createElement('button');
+                        button.className = 'subject-btn';
+                        button.textContent = subject;
+                        button.addEventListener('click', () => selectSubject(subject, button));
+                        subjectList.appendChild(button);
+                    });
+                });
+            });
+        }
+
+        function normalizeYear(value) {
+            if (!value) {
+                return '1st Year';
+            }
+            const normalized = value.toString().trim().toLowerCase();
+            if (normalized === '1' || normalized.includes('1st') || normalized.includes('first') || normalized.includes('year 1')) {
+                return '1st Year';
+            }
+            if (normalized === '2' || normalized.includes('2nd') || normalized.includes('second') || normalized.includes('year 2')) {
+                return '2nd Year';
+            }
+            if (normalized === '3' || normalized.includes('3rd') || normalized.includes('third') || normalized.includes('year 3')) {
+                return '3rd Year';
+            }
+            return value;
+        }
+
+        function normalizeCourse(value) {
+            if (!value) {
+                return null;
+            }
+            const normalized = value.toString().trim().toUpperCase();
+            if (normalized.includes('BCA')) return 'BCA';
+            if (normalized.includes('MCA')) return 'MCA';
+            return normalized;
+        }
+
+        function selectSubject(subject, button) {
+            document.querySelectorAll('.subject-btn').forEach(btn => btn.classList.remove('active'));
+            if (button) {
+                button.classList.add('active');
+            }
+            const storedStudent = localStorage.getItem('loggedInStudent');
+            const student = storedStudent ? JSON.parse(storedStudent) : null;
+            let course = student && student.course ? normalizeCourse(student.course) : null;
+            let year = student && student.year ? normalizeYear(student.year) : null;
+            if (!course || !year) {
+                const found = getCourseYearForSubject(subject);
+                if (found) {
+                    course = found.course;
+                    year = found.year;
+                }
+            }
+            const topics = (courseUnits[course] && courseUnits[course][year] && courseUnits[course][year][subject]) || [];
+
+            topicTitle.textContent = `${subject} - Unit Topics`;
+            topicList.innerHTML = '';
+            document.getElementById('unitTopics').style.display = 'block';
+
+            if (!topics.length) {
+                topicList.innerHTML = '<li>No units available for this subject.</li>';
+                return;
+            }
+
+            topics.forEach(topic => {
+                const item = document.createElement('li');
+                item.textContent = topic;
+                topicList.appendChild(item);
+            });
+        }
+
+        function getCourseYearForSubject(subject) {
+            const normalized = subject.trim();
+            for (const course of Object.keys(courseUnits)) {
+                for (const year of Object.keys(courseUnits[course])) {
+                    if (courseUnits[course][year] && courseUnits[course][year][normalized]) {
+                        return { course, year };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function showLoginMessage() {
+            showAllSubjects();
+        }
+
+        function showNoSubjects(course) {
+            document.querySelector('.container').innerHTML = `
+                <h1>Student Subjects</h1>
+                <div class="message">
+                    No subject list is available for the course: ${course}. Please contact administration.
+                </div>
+            `;
+        }
+
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

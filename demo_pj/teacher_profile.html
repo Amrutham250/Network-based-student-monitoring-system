@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Profile</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: 2px solid #ff8c1f;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 16px rgba(255, 108, 42, 0.24);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 108, 42, 0.32);
+        }
+        .profile-card {
+            background: #ffffff;border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            color: #495057;
+        }
+        .value {
+            color: #6c757d;
+        }
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='/teacher.html'">Back</button>
+    <div class="container">
+        <h1>My Profile</h1>
+        <div class="profile-card" id="profileCard">
+            <!-- Profile details will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        async function loadProfile() {
+            // First, try to get from localStorage (simulated login)
+            let teacherData = localStorage.getItem('loggedInTeacher');
+            if (teacherData) {
+                teacherData = JSON.parse(teacherData);
+                displayProfile(teacherData);
+                return;
+            }
+
+            // If not in localStorage, try to fetch from API (assuming teacher_id is stored)
+            const teacherId = localStorage.getItem('teacherId');
+            if (teacherId) {
+                try {
+                    const response = await fetch(`/api/teachers/${teacherId}`);
+                    if (response.ok) {
+                        teacherData = await response.json();
+                        displayProfile(teacherData);
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Error fetching teacher data:', error);
+                }
+            }
+
+            // If no data found
+            document.getElementById('profileCard').innerHTML = '<p class="no-data">No profile data available. Please log in first.</p>';
+        }
+
+        function displayProfile(teacher) {
+            const profileCard = document.getElementById('profileCard');
+            profileCard.innerHTML = `
+                <div class="profile-item">
+                    <span class="label">Name:</span>
+                    <span class="value">${teacher.name || 'N/A'}</span>
+                </div>
+                <div class="profile-item">
+                    <span class="label">Email:</span>
+                    <span class="value">${teacher.email || 'N/A'}</span>
+                </div>
+                <div class="profile-item">
+                    <span class="label">Teacher ID:</span>
+                    <span class="value">${teacher.teacher_id || 'N/A'}</span>
+                </div>
+                <div class="profile-item">
+                    <span class="label">Subject:</span>
+                    <span class="value">${teacher.subject || 'N/A'}</span>
+                </div>
+                <div class="profile-item">
+                    <span class="label">Registered Date:</span>
+                    <span class="value">${teacher.registered_date || 'N/A'}</span>
+                </div>
+            `;
+        }
+
+        // Load profile on page load
+        window.onload = loadProfile;
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

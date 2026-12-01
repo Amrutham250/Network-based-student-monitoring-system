@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher - Student Details</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #dc3545; color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #ffffff;}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .bca-badge {
+            background: #dc3545; color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .mca-badge {
+            background: #dc3545; color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: 2px solid #ff8c1f;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 16px rgba(255, 108, 42, 0.24);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 108, 42, 0.32);
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='/teacher.html'">Back</button>
+    <div class="container">
+        <h1>Registered Students Details</h1>
+        <div class="filter-buttons">
+            <button onclick="showAll()">All Students</button>
+            <button onclick="showBCA()">BCA Students</button>
+            <button onclick="showMCA()">MCA Students</button>
+        </div>
+        <table id="studentsTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Student ID</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="studentsBody">
+                <!-- Students will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let allStudents = [];
+
+        async function loadStudents() {
+            try {
+                const response = await fetch('/api/students');
+                allStudents = await response.json();
+                renderTable(allStudents);
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        function renderTable(students) {
+            const tbody = document.getElementById('studentsBody');
+            tbody.innerHTML = '';
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.student_id}</td>
+                    <td><span class="${student.course.toLowerCase()}-badge">${student.course}</span></td>
+                    <td>${student.year}</td>
+                    <td>${student.email}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function showAll() {
+            renderTable(allStudents);
+        }
+
+        function showBCA() {
+            const bcaStudents = allStudents.filter(student => student.course === 'BCA');
+            renderTable(bcaStudents);
+        }
+
+        function showMCA() {
+            const mcaStudents = allStudents.filter(student => student.course === 'MCA');
+            renderTable(mcaStudents);
+        }
+
+        // Load students on page load
+        window.onload = loadStudents;
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

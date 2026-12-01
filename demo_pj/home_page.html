@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIMA - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('homebg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;}
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+        }
+        
+        .logo-text {
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .nav-btn {
+            padding: 10px 22px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .signup-btn {
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            border: 2px solid #ff9c39;
+            color: white;
+            box-shadow: 0 8px 16px rgba(255, 108, 42, 0.24);
+        }
+        
+        .signup-btn:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            border-color: #ffb150;
+            box-shadow: 0 12px 24px rgba(255, 108, 42, 0.32);
+            color: white;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .welcome-text {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5), 0 0 60px rgba(255, 255, 255, 0.3);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInText 1.5s ease-out forwards;
+            line-height: 1.1;
+        }
+        
+        .login-button {
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 108, 42, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .login-button:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 108, 42, 0.4);
+        }
+        
+        .login-button:active {
+            transform: translateY(-1px);
+        }
+        
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                gap: 10px;
+                width: 100%;
+            }
+            
+            .nav-btn {
+                flex: 1;
+                min-width: 100px;
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+            
+            .content-box {
+                padding: 40px 25px;
+                margin: 20px;
+            }
+            
+            .home-title {
+                font-size: 36px;
+            }
+            
+            .home-subtitle {
+                font-size: 16px;
+            }
+            
+            .welcome-text {
+                font-size: clamp(2rem, 6vw, 4rem);
+                margin-bottom: 30px;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+        
+        .modal h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .modal h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .modal p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .modal ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .modal li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Navigation -->
+    <div class="header">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span class="logo-text">BIMA</span>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="openModal('about')">About</button>
+            <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+            <a href="register.html" class="nav-btn signup-btn">Sign Up</a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="welcome-text">WELCOME TO OUR UNIVERSITY</div>
+        <a href="login.html" class="login-button">Login</a>
+    </div>
+    
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>About Us</h2>
+            <p>Welcome to BIMA Student Productivity Management System</p>
+            
+            <p>The BIMA Student Productivity Management System is an innovative academic management platform designed to simplify communication, improve productivity, and enhance collaboration between students, teachers, and administrators. The application provides a centralized environment where users can manage academic activities efficiently through a secure and user-friendly interface.</p>
+            
+            <p>In today's educational environment, managing assignments, announcements, attendance, academic progress, and communication through multiple platforms can become difficult and time-consuming. This application brings all essential academic functionalities together into one integrated system, helping institutions maintain better organization and smoother communication.</p>
+            
+            <p>The platform is developed with the goal of creating a digitally connected academic environment where students can stay updated with their academic responsibilities, teachers can efficiently manage student activities, and administrators can monitor the overall functioning of the institution. By combining task management, productivity tracking, announcements, chatbot communication, and academic monitoring, the application helps improve overall efficiency and student engagement.</p>
+            
+            <h3>Our Vision</h3>
+            <p>Our vision is to create a smart and connected educational environment where technology simplifies academic management and improves learning experiences for everyone. The application aims to bridge communication gaps between students and faculty while promoting productivity, collaboration, and organized academic workflows.</p>
+            
+            <p>The system is designed to support modern educational institutions by offering digital solutions that reduce manual work, improve accessibility, and encourage better academic planning. Through continuous improvement and innovation, the platform seeks to become a reliable companion for managing daily academic activities efficiently.</p>
+            
+            <h3>Our Mission</h3>
+            <p>The mission of the BIMA Student Productivity Management System is to provide a secure, reliable, and easy-to-use platform that supports academic productivity and communication. The application focuses on helping students stay organized, assisting teachers in managing classroom activities effectively, and enabling administrators to maintain smooth institutional operations.</p>
+            
+            <p>The platform encourages:</p>
+            <ul>
+                <li>Better academic coordination</li>
+                <li>Improved communication</li>
+                <li>Efficient task management</li>
+                <li>Real-time updates and announcements</li>
+                <li>Digital accessibility for students and faculty</li>
+                <li>Enhanced productivity and performance monitoring</li>
+            </ul>
+            
+            <p>By integrating multiple academic services into one system, the application helps create a more organized and technology-driven educational experience.</p>
+            
+            <h3>Key Features</h3>
+            <h4>Student Task Management</h4>
+            <p>The application allows students to view, manage, and track academic tasks and assignments assigned by teachers. Students can monitor deadlines, submit assignments, and organize their schedules more effectively. This feature helps reduce missed submissions and improves time management.</p>
+            
+            <h4>Productivity Tracking</h4>
+            <p>Productivity tracking helps students monitor their academic activities and progress regularly. The system provides an organized structure for managing tasks, improving focus, and maintaining better study routines.</p>
+            
+            <h4>Announcement Management</h4>
+            <p>Teachers and administrators can post important announcements, notices, academic updates, and event information through the platform. Students receive announcements instantly, ensuring effective communication throughout the institution.</p>
+            
+            <h4>Chatbot-Based Communication</h4>
+            <p>The integrated chatbot system enables students and teachers to ask and respond to academic queries in real time. This feature supports faster doubt resolution and encourages interactive communication between users.</p>
+            
+            <h4>Attendance and Marks Management</h4>
+            <p>Students can view their attendance records and academic marks directly through the platform. Teachers can upload attendance details and marks efficiently, helping students stay informed about their academic performance.</p>
+            
+            <h4>Study Material Sharing</h4>
+            <p>Teachers can upload study materials, notes, assignments, and other learning resources that students can access anytime. This feature supports digital learning and easy resource sharing.</p>
+            
+            <h4>User-Friendly Interface</h4>
+            <p>The application is designed with a simple and intuitive interface that makes navigation easy for students, teachers, and administrators. The clean layout and responsive design ensure accessibility across different devices.</p>
+            
+            <h3>Benefits of the Application</h3>
+            <p>The BIMA Student Productivity Management System provides several advantages for educational institutions and users.</p>
+            
+            <h4>Improved Communication</h4>
+            <p>The application creates a centralized communication platform where announcements, tasks, and academic updates can be shared efficiently.</p>
+            
+            <h4>Better Academic Organization</h4>
+            <p>Students can manage assignments, attendance, study materials, and productivity through a single system, reducing confusion and improving organization.</p>
+            
+            <h4>Reduced Manual Work</h4>
+            <p>The platform automates several academic management activities, reducing paperwork and saving time for teachers and administrators.</p>
+            
+            <h4>Enhanced Productivity</h4>
+            <p>Students can track tasks, monitor progress, and stay updated with deadlines, helping them improve productivity and academic performance.</p>
+            
+            <h4>Real-Time Accessibility</h4>
+            <p>Users can access academic information anytime and anywhere through the web-based platform.</p>
+            
+            <h4>Secure and Organized Data Management</h4>
+            <p>The application maintains academic records securely and allows role-based access for students, teachers, and administrators.</p>
+            
+            <h3>Why Choose BIMA?</h3>
+            <p>BIMA focuses on providing a smart, efficient, and user-centered academic management experience. Unlike traditional systems that handle only limited functionalities, this platform combines communication, productivity management, task tracking, announcements, and academic monitoring into one integrated solution.</p>
+            
+            <p>The application is designed to support both academic efficiency and user convenience by offering:</p>
+            <ul>
+                <li>Centralized academic management</li>
+                <li>Real-time communication</li>
+                <li>Interactive learning support</li>
+                <li>Productivity enhancement tools</li>
+                <li>Secure and reliable access</li>
+                <li>Modern and responsive design</li>
+            </ul>
+            
+            <p>The platform continues to evolve with the goal of meeting the changing needs of educational institutions and improving the overall learning environment.</p>
+            
+            <h3>Future Enhancements</h3>
+            <p>The application is designed to support future upgrades and advanced features to improve user experience further. Planned enhancements may include:</p>
+            <ul>
+                <li>AI-based academic recommendations</li>
+                <li>Smart reminders and notifications</li>
+                <li>Mobile application support</li>
+                <li>Advanced productivity analytics</li>
+                <li>Video conferencing integration</li>
+                <li>Cloud storage support</li>
+                <li>Performance prediction systems</li>
+            </ul>
+            
+            <p>These future improvements aim to make the platform more intelligent, interactive, and beneficial for academic institutions.</p>
+            
+            <h3>Conclusion</h3>
+            <p>The BIMA Student Productivity Management System is a comprehensive academic management platform that helps simplify educational activities through technology. By integrating communication, productivity tracking, task management, attendance monitoring, announcements, and chatbot support into a single platform, the application creates a more connected and organized academic environment.</p>
+            
+            <p>The system is designed to improve collaboration, reduce manual effort, and support better academic performance for students, teachers, and administrators. With its modern features, user-friendly interface, and centralized approach, BIMA serves as a reliable solution for managing academic activities efficiently in today's digital educational landscape.</p>
+        </div>
+    </div>
+    
+    <script>
+        function openModal(modalType) {
+            if (modalType === 'about') {
+                document.getElementById('aboutModal').style.display = 'block';
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('aboutModal').style.display = 'none';
+        }
+        
+        function scrollToSection(section) {
+            if (section === 'contact') {
+                alert('Contact: support@bima.edu\nPhone: +91-1234-567890\nEmail: info@bima.edu');
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            var modal = document.getElementById('aboutModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

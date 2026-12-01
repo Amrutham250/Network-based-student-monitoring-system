@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background-image: url('adminbg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;}
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            color: white;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.85);
+            text-stroke: 1px #ffd700;
+            -webkit-text-stroke: 1px #ffd700;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .header-buttons button {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #ff9c39, #ff6c2a);
+            color: white;
+            border: 2px solid #ff8c1f;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 6px 12px rgba(255, 108, 42, 0.24);
+            transition: all 0.2s ease;
+        }
+        .header-buttons button:hover {
+            background: linear-gradient(135deg, #ffb150, #ff7d37);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(255, 108, 42, 0.32);
+        }
+        .buttons-container {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .management-btn {
+            padding: 15px 20px;
+            border: 3px solid #ffd700;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+            transition: transform 0.2s;
+        }
+        .management-btn:hover {
+            transform: translateY(-2px);
+        }
+        .panels-container {
+            background: white;
+            padding: 2px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 2px;
+            min-height: calc(100vh - 60px);
+        }
+        .panel-btn {
+            padding: 10px 5px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid gold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .panel:hover {
+            opacity: 0.8;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 60px);
+        }
+        .admin-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .options button {
+            padding: 10px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            border: 2px solid gold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .options button:hover {
+            background: #0056b3;
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+        
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Bima College</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='/announcement.html'">Announcement</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="buttons-container">
+        <button class="management-btn" style="background: linear-gradient(45deg, #ff6b6b, #ff8e53);" onclick="window.location.href='admin_student.html'">Student Management</button>
+        <button class="management-btn" style="background: linear-gradient(45deg, #4ecdc4, #44a08d);" onclick="window.location.href='admin_teacher.html'">Teacher Management</button>
+        <button class="management-btn" style="background: linear-gradient(45deg, #ffc0c0, #991b1b);" onclick="window.location.href='admin_course.html'">Course Management</button>
+        <button class="management-btn" style="background: linear-gradient(45deg, #f9ca24, #f39c12);" onclick="window.location.href='college_diary.html'">College Diary</button>
+        <button class="management-btn" style="background: linear-gradient(45deg, #f0932b, #e67e22);" onclick="window.location.href='fee.html'">Fees Structure</button>
+        <button class="management-btn" style="background: linear-gradient(45deg, #eb4d4b, #c0392b);" onclick="window.location.href='admin_timetable.html'">Time Table</button>
+    </div>
+    <footer style="position: fixed; bottom: 0; width: 100%; background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%); padding: 10px; text-align: center;">
+        <button class="management-btn" style="background: linear-gradient(45deg, #9b59b6, #8e44ad);" onclick="window.location.href='/chatbot.html'">Chat Bot</button>
+    </footer>
+    <script>
+        function logout() {
+            localStorage.removeItem('loggedInRole');
+            localStorage.removeItem('loggedInStudent');
+            localStorage.removeItem('loggedInTeacher');
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

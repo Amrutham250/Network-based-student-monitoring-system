@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Time Table</title>
+    <style>
+        body {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;margin: 0;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header-buttons button {
+            padding: 8px 16px;
+            background: white;
+            color: #1e3a8a;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .header-buttons button:hover {
+            background: #ffffff;}
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        .selection-card,
+        .timetable-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .selection-card h2,
+        .timetable-card h2 {
+            margin: 0 0 16px;
+            font-size: 22px;
+            color: #111827;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(180px, 1fr));
+            gap: 16px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        label {
+            font-weight: 700;
+            color: #ffffff;
+        }
+        select {
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #ffffff;
+            color: #333333;
+        }
+        .btn-primary {
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+            color: white;
+            padding: 14px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            width: fit-content;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%);
+        }
+        .timetable-preview {
+            overflow-x: auto;
+        }
+        .timetable-grid {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        .timetable-grid th,
+        .timetable-grid td {
+            border: 1px solid #e2e8f0;
+            padding: 14px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .timetable-grid th {
+            background: #ffffff;color: #1e40af;
+            font-weight: 700;
+        }
+        .slot-cell {
+            min-height: 88px;
+            line-height: 1.5;
+        }
+        .break-cell {
+            min-height: 88px;
+            line-height: 1.5;
+            font-weight: 700;
+            text-align: center;
+            color: #1e40af;
+            background: #ffffff;}
+        .break-cell.lunch {
+            background: #ffffff;color: #92400e;
+        }
+        .slot-label {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 700;
+        }
+        .subject-name {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .teacher-name {
+            font-size: 13px;
+            color: #ffffff;
+        }
+        .status-banner {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #ffffff;color: #1e40af;
+            font-weight: 700;
+        }
+        .info-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .info-row div {
+            min-width: 180px;
+            background: #ffffff;padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        @media (max-width: 980px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .timetable-grid {
+                min-width: 700px;
+            }
+        }
+        @media (max-width: 680px) {
+            .timetable-grid {
+                min-width: 100%;
+            }
+        }
+                /* Text visibility fixes for reddish background */
+        body, p, h1, h2, h3, h4, h5, h6, label, table, th, td, select, option, input, textarea {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+        }
+        ::placeholder {
+            color: #cccccc !important;
+        }
+        .card, .card *, .info-box, .info-box *, .panel, .panel *, .assignments-table, .assignments-table *, .container, .container *, .content-box, .content-box *, .filters, .filters *, .table-container, .table-container *, .dashboard-panel, .dashboard-panel *, .marks-panel, .marks-panel *, .form-group, .form-group *, .footer, .footer * {
+            color: #333333 !important;
+            text-shadow: none !important;
+        }
+        .stat-card h3, .stat-card p {
+            color: #ffffff !important;
+        }
+                }
+        
+        /* Comprehensive text visibility fixes */
+        select, input, textarea, option {
+            color: #333333 !important;
+            background: #ffffff !important;
+        }
+        
+        .card, .card *, .chart-card, .chart-card *, .container > div, .container > div * {
+            color: #333333 !important;
+        }
+        
+        table, table *, th, td {
+            color: #333333 !important;
+        }
+        
+        a, a:visited {
+            color: #87ceeb !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Admin Time Table</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='admin.html'">Back to Admin</button>
+            <button onclick="window.location.href='login.html'">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="selection-card">
+            <h2>Select Course, Year and Semester</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="courseSelect">Course</label>
+                    <select id="courseSelect">
+                        <option value="">-- Select Course --</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="yearSelect">Year</label>
+                    <select id="yearSelect" disabled>
+                        <option value="">-- Select Year --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="semSelect">Semester</label>
+                    <select id="semSelect" disabled>
+                        <option value="">-- Select Semester --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="timetable-card" id="timetableCard" style="display:none;">
+            <h2>Time Table</h2>
+            <div class="info-row">
+                <div>Course: <span id="courseLabel"></span></div>
+                <div>Year: <span id="yearLabel"></span></div>
+                <div>Semester: <span id="semLabel"></span></div>
+            </div>
+            <div class="timetable-preview">
+                <table class="timetable-grid" id="timetableGrid"></table>
+            </div>
+            <div class="status-banner" id="statusBanner"></div>
+        </div>
+    </div>
+    <script>
+        const courseData = {
+            BCA: {
+                '1st Year': {
+                    '1st Sem': ['Programming in C', 'Mathematics I', 'Digital Electronics', 'Communication Skills', 'Computer Fundamentals', 'Environmental Science'],
+                    '2nd Sem': ['Data Structures', 'Mathematics II', 'Object Oriented Programming', 'Database Management System', 'Web Technologies', 'Discrete Mathematics']
+                },
+                '2nd Year': {
+                    '3rd Sem': ['Java Programming', 'Computer Networks', 'Operating Systems', 'Software Engineering', 'Python Programming', 'Data Structures Lab'],
+                    '4th Sem': ['Mobile Application Development', 'Cloud Computing', 'Artificial Intelligence', 'Machine Learning', 'Cybersecurity', 'Web Development']
+                },
+                '3rd Year': {
+                    '5th Sem': ['Advanced Java', 'Big Data Analytics', 'Internet of Things', 'Blockchain Technology', 'Project Management', 'Software Testing'],
+                    '6th Sem': ['Full Stack Development', 'DevOps', 'Data Science', 'E-commerce', 'Capstone Project', 'Internship']
+                }
+            },
+            MCA: {
+                '1st Year': {
+                    '1st Sem': ['Programming in C', 'Mathematics I', 'Digital Electronics', 'Communication Skills', 'Computer Fundamentals', 'Environmental Science'],
+                    '2nd Sem': ['Data Structures', 'Mathematics II', 'Object Oriented Programming', 'Database Management System', 'Web Technologies', 'Discrete Mathematics']
+                },
+                '2nd Year': {
+                    '3rd Sem': ['Java Programming', 'Computer Networks', 'Operating Systems', 'Software Engineering', 'Python Programming', 'Data Structures Lab'],
+                    '4th Sem': ['Mobile Application Development', 'Cloud Computing', 'Artificial Intelligence', 'Machine Learning', 'Cybersecurity', 'Web Development']
+                }
+            }
+        };
+
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+        const slots = [
+            { label: '9:00 - 10:00', type: 'class' },
+            { label: '10:00 - 11:00', type: 'class' },
+            { label: '11:00 - 11:15', type: 'break', title: 'Short Break' },
+            { label: '11:15 - 12:15', type: 'class' },
+            { label: '12:15 - 13:00', type: 'break', title: 'Lunch Break' },
+            { label: '13:00 - 14:00', type: 'class' },
+            { label: '14:00 - 15:00', type: 'class' }
+        ];
+
+        const courseSelect = document.getElementById('courseSelect');
+        const yearSelect = document.getElementById('yearSelect');
+        const semSelect = document.getElementById('semSelect');
+        const timetableCard = document.getElementById('timetableCard');
+        const courseLabel = document.getElementById('courseLabel');
+        const yearLabel = document.getElementById('yearLabel');
+        const semLabel = document.getElementById('semLabel');
+        const timetableGrid = document.getElementById('timetableGrid');
+        const statusBanner = document.getElementById('statusBanner');
+
+        courseSelect.addEventListener('change', () => {
+            const course = courseSelect.value;
+            yearSelect.innerHTML = '<option value="">-- Select Year --</option>';
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            semSelect.disabled = true;
+            timetableCard.style.display = 'none';
+
+            if (!course) {
+                yearSelect.disabled = true;
+                return;
+            }
+            yearSelect.disabled = false;
+            Object.keys(courseData[course]).forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            });
+        });
+
+        yearSelect.addEventListener('change', () => {
+            const course = courseSelect.value;
+            const year = yearSelect.value;
+            semSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+            timetableCard.style.display = 'none';
+
+            if (!year) {
+                semSelect.disabled = true;
+                return;
+            }
+            semSelect.disabled = false;
+            Object.keys(courseData[course][year]).forEach(sem => {
+                const option = document.createElement('option');
+                option.value = sem;
+                option.textContent = sem;
+                semSelect.appendChild(option);
+            });
+        });
+
+        semSelect.addEventListener('change', async () => {
+            const course = courseSelect.value;
+            const year = yearSelect.value;
+            const sem = semSelect.value;
+
+            if (!course || !year || !sem) {
+                timetableCard.style.display = 'none';
+                return;
+            }
+            courseLabel.textContent = course;
+            yearLabel.textContent = year;
+            semLabel.textContent = sem;
+            const subjects = courseData[course][year][sem] || [];
+            const teachers = await loadTeachers();
+            const assignments = assignTeachers(subjects, teachers);
+            renderTimetable(course, subjects, assignments);
+            timetableCard.style.display = 'block';
+        });
+
+        async function loadTeachers() {
+            const response = await fetch('/api/teachers').catch(() => null);
+            if (!response || !response.ok) {
+                return [];
+            }
+            return response.json();
+        }
+
+        function assignTeachers(subjects, teachers) {
+            const fallbackTeachers = ['Pooja', 'Jyothi', 'Mahabaleshwar', 'Mahesh', 'Gowda', 'Lakshmi', 'Heera'];
+            const map = {};
+            const assignedTeachers = new Set();
+            const teacherLookup = {};
+            teachers.forEach(teacher => {
+                const subject = teacher.subject.trim();
+                if (!teacherLookup[subject]) {
+                    teacherLookup[subject] = [];
+                }
+                teacherLookup[subject].push(teacher.name);
+            });
+
+            subjects.forEach(subject => {
+                const available = teacherLookup[subject] || [];
+                let teacher = available.find(name => !assignedTeachers.has(name));
+
+                if (!teacher && available.length) {
+                    const unused = available.filter(name => !assignedTeachers.has(name));
+                    teacher = unused.length ? unused[0] : available[0];
+                }
+
+                if (!teacher) {
+                    teacher = fallbackTeachers.find(name => !assignedTeachers.has(name));
+                }
+
+                if (!teacher) {
+                    teacher = 'Staff';
+                }
+
+                map[subject] = teacher;
+                assignedTeachers.add(teacher);
+            });
+            return map;
+        }
+
+        function renderTimetable(course, subjects, assignments) {
+            timetableGrid.innerHTML = '';
+            const headerRow = document.createElement('tr');
+            headerRow.innerHTML = '<th>Day / Time</th>' + slots.map(slot => `<th>${slot.label}</th>`).join('');
+            timetableGrid.appendChild(headerRow);
+
+            const classSubjects = [];
+            const classSlotsPerDay = slots.filter(slot => slot.type === 'class').length;
+            const totalClassCells = days.length * classSlotsPerDay;
+            for (let i = 0; i < totalClassCells; i++) {
+                const subject = subjects[i % subjects.length] || 'Revision / Lab';
+                classSubjects.push({
+                    subject,
+                    teacher: assignments[subject] ? `Prof. ${assignments[subject]}` : 'Prof. TBD'
+                });
+            }
+
+            days.forEach((day, dayIndex) => {
+                let classIndex = dayIndex * classSlotsPerDay;
+                const row = document.createElement('tr');
+                row.innerHTML = `<th>${day}</th>` + slots.map(slot => {
+                    if (slot.type === 'break') {
+                        const breakClass = slot.title === 'Lunch Break' ? 'break-cell lunch' : 'break-cell';
+                        return `<td class="${breakClass}"><span class="subject-name">${slot.title}</span></td>`;
+                    }
+                    const cell = classSubjects[classIndex++] || { subject: 'Revision / Lab', teacher: 'Prof. Assigned faculty' };
+                    return `<td class="slot-cell"><span class="subject-name">${cell.subject}</span><span class="teacher-name">${cell.teacher}</span></td>`;
+                }).join('');
+                timetableGrid.appendChild(row);
+            });
+
+            const saturdayRow = document.createElement('tr');
+            const saturdayContent = course === 'BCA'
+                ? 'BCA Saturday Class — 9:00 to 12:00 (3 hrs)'
+                : 'MCA Saturday Project Work — 9:00 to 12:00 (3 hrs)';
+            saturdayRow.innerHTML = `<th>Saturday</th><td class="slot-cell" colspan="6"><span class="subject-name">${saturdayContent}</span><span class="teacher-name">Project Coordinator / Lab Mentor</span></td>`;
+            timetableGrid.appendChild(saturdayRow);
+
+            statusBanner.textContent = '';
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
